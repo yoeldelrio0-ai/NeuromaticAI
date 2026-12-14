@@ -1,5 +1,6 @@
 {
   "redirects": [
-    { "source": "/mecanizados", "destination": "/mecanizados/", "permanent": true }
+    { "source": "/mecanizados", "destination": "/", "permanent": false },
+    { "source": "/mecanizados/:path*", "destination": "/", "permanent": false }
   ]
 }
