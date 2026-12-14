@@ -211,14 +211,69 @@
 
   /* ---------------------------------------------------------- 6:12 AM hero -- */
   .hero .sc-stage { height: calc(100svh - var(--hdr)); top: var(--hdr); }
-  .hero-sky img { opacity: .55; object-position: 50% 100%; }
-  .hero-sky { transform: scale(calc(1.06 + var(--sc-p, 0) * .06)); }
-  /* far plane: the time itself, set at architectural scale */
-  .hero-time {
-    position: absolute; right: -2vw; bottom: -4vw; z-index: 1; pointer-events: none;
-    font-size: clamp(180px, 34vw, 520px); line-height: .8; font-weight: 800; letter-spacing: -0.07em;
-    color: #0B2A20; font-variant-numeric: tabular-nums; user-select: none;
+  /* Background dashboard: a fixed 1440x860 canvas, scaled to cover and angled away */
+  .dash-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; perspective: 2200px; }
+  .dash {
+    --s: 1;
+    position: absolute; left: 36%; top: 53%; width: 1440px; height: 860px;
+    transform-origin: 0 50%;
+    transform: translateY(-50%) scale(var(--s)) rotateY(-16deg) rotateX(6deg);
+    display: grid; grid-template-columns: 210px 1fr;
+    background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 22px; overflow: hidden;
+    font-size: 14px; line-height: 20px; color: var(--color-text); opacity: .62;
   }
+  .dash small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gray-500); }
+  .dash-side { border-right: 1px solid var(--color-border); padding: 24px 16px; }
+  .dash-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; margin: 0 8px 28px; }
+  .dash-brand span { width: 28px; height: 28px; border-radius: 8px; background: var(--color-surface); border: 1px solid var(--color-border); display: grid; place-items: center; font-weight: 800; }
+  .dash-side li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; color: var(--ink-muted); }
+  .dash-side li i { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid currentColor; opacity: .7; }
+  .dash-side li.on { background: var(--color-surface); color: var(--color-text); }
+  .dash-main { padding: 24px 28px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .dash-top { display: flex; align-items: center; justify-content: space-between; }
+  .dash-top b { font-size: 22px; line-height: 28px; letter-spacing: -0.02em; }
+  .dash-search { width: 320px; padding: 9px 16px; border: 1px solid var(--color-border); border-radius: 999px; color: var(--gray-500); font-size: 13px; }
+  .dash-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .dash-kpis > div, .dash-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; }
+  .dash-kpis > div { padding: 16px 18px; }
+  .dash-kpis b { display: block; margin: 6px 0 2px; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; transform-origin: 0 60%; }
+  .dash-kpis b.bump { animation: dashBump .7s var(--ease); }
+  @keyframes dashBump { 30% { transform: scale(1.08); color: #fff; } }
+  .dash-kpis span { font-size: 12px; color: var(--gray-500); }
+  .dash-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.65fr 1fr; gap: 14px; }
+  .dash-card { padding: 16px 18px; overflow: hidden; display: flex; flex-direction: column; }
+  .dash-card header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .dash-card header span { font-size: 12px; color: var(--gray-500); }
+  .dash-leads header span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent-soft); margin-right: 6px; vertical-align: 1px; }
+  .dash-cols, .dash-leads li { display: grid; grid-template-columns: 1.3fr 1.2fr 1fr 80px 86px; gap: 12px; align-items: center; }
+  .dash-cols { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gray-500); padding: 0 0 8px; border-bottom: 1px solid var(--color-border); }
+  .dash-leads ol { position: relative; }
+  .dash-leads li {
+    padding: 10px 0; border-bottom: 1px solid var(--color-border); color: var(--ink-muted); white-space: nowrap;
+    transition: opacity .5s var(--ease), transform .5s var(--ease), background-color .6s var(--ease);
+  }
+  .dash-leads li > * { overflow: hidden; text-overflow: ellipsis; }
+  .dash-leads li.enter { opacity: 0; transform: translateY(-14px); }
+  .dash-leads li.leave { opacity: 0; }
+  .dash .who { display: flex; align-items: center; gap: 10px; }
+  .dash .who i { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--color-bg); border: 1px solid var(--color-border); display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 700; color: var(--color-text); }
+  .dash .who b { color: var(--color-text); font-weight: 600; }
+  .dash-leads time { font-variant-numeric: tabular-nums; }
+  .pill { justify-self: start; font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--color-border); color: var(--color-text); transition: background-color .5s, border-color .5s; }
+  .pill.replied { border-color: var(--color-accent-soft); }
+  .pill.booked { background: var(--color-accent-soft); border-color: var(--color-accent-soft); }
+  .dash-stack { display: grid; grid-template-rows: auto 1fr; gap: 14px; min-height: 0; }
+  .bars { height: 120px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; align-items: end; }
+  .bars div { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; }
+  .bars b { width: 100%; height: var(--h, 40%); border-radius: 6px 6px 2px 2px; background: var(--color-border); transition: height .8s var(--ease); }
+  .bars div:last-child b { background: var(--color-accent-soft); }
+  .bars span { font-size: 10px; color: var(--gray-500); }
+  .dash-jobs li { display: grid; grid-template-columns: 74px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--color-border); color: var(--ink-muted); white-space: nowrap; transition: opacity .5s var(--ease), transform .5s var(--ease); }
+  .dash-jobs li.enter { opacity: 0; transform: translateX(14px); }
+  .dash-jobs li time { font-variant-numeric: tabular-nums; color: var(--gray-500); }
+  .dash-jobs li b { color: var(--color-text); font-weight: 600; margin-right: 8px; }
+  /* Keeps the headline readable: solid on the left, open on the right */
+  .dash-scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--color-bg) 0%, rgba(7,29,22,.94) 38%, rgba(7,29,22,.45) 64%, rgba(7,29,22,.2) 100%), linear-gradient(0deg, var(--color-bg) 0%, transparent 18%); }
   .hero-inner {
     position: relative; z-index: 3; height: 100%;
     display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: 64px; align-items: center;
@@ -475,7 +530,7 @@
   @media (prefers-reduced-motion: reduce) {
     .feed li { opacity: 1 !important; transform: none !important; transition: none !important; }
     .entry.on { animation: none; }
-    .hero-sky, .peak-photo { transform: none; }
+    .peak-photo { transform: none; }
     .marquee div { transform: none !important; }
     .ticker span { transition: opacity .2s; transform: none !important; }
   }
@@ -518,7 +573,8 @@
     .hero .lede { font-size: 17px; margin-bottom: 24px; }
     .trust { display: none; }
     .hero-card { width: 86vw; right: 50%; translate: 50% 0; bottom: -420px; }
-    .hero-time { font-size: 58vw; bottom: 30%; right: -4vw; }
+    .dash { left: 8%; top: 46%; opacity: .5; }
+    .dash-scrim { background: linear-gradient(180deg, rgba(7,29,22,.55) 0%, rgba(7,29,22,.88) 45%, var(--color-bg) 100%); }
     .feed { height: 460px; padding: 20px; border-radius: 22px; }
     .feed li { padding: 11px 0; font-size: 14px; }
     .feed-note { display: none; }
@@ -609,13 +665,42 @@
   <!-- 7:02 AM. Morning. Planes: sky (far), the time (far), copy, the day's work (near). -->
   <section class="hero" id="dawn" data-sc-act="pin" data-sc-span="1.9" data-scene="07:02" data-scene-name="Morning">
     <div data-sc-stage>
-      <div class="photo hero-sky" data-sc-parallax="0.6" aria-hidden="true">
-        <picture>
-          <source media="(max-width: 768px)" srcset="assets/scenes/hero-sky-p.webp">
-          <img src="assets/scenes/hero-sky.webp" alt="">
-        </picture>
+      <!-- Background: a live dashboard, built in code (assets/js/hero-dash.js). Example data only. -->
+      <div class="dash-wrap" data-sc-parallax="0.6" aria-hidden="true">
+        <div class="dash" id="dash">
+          <aside class="dash-side">
+            <div class="dash-brand"><span>n</span>Neuromatic</div>
+            <ul><li class=on><i></i>Overview</li><li><i></i>Leads</li><li><i></i>Jobs</li><li><i></i>Calendar</li><li><i></i>Quotes</li><li><i></i>Invoices</li><li><i></i>Reports</li></ul>
+          </aside>
+          <div class="dash-main">
+            <div class="dash-top"><div><small>Overview</small><b>Today</b></div><span class="dash-search">Search jobs, leads, customers</span></div>
+            <div class="dash-kpis">
+              <div><small>New leads</small><b data-kpi="leads">0</b><span>Replied to in under a minute</span></div>
+              <div><small>Jobs booked</small><b data-kpi="booked">0</b><span>Added to your calendar</span></div>
+              <div><small>Quotes sent</small><b data-kpi="quotes">0</b><span>Same day</span></div>
+              <div><small>Hours saved</small><b data-kpi="hours">0</b><span>This week</span></div>
+            </div>
+            <div class="dash-grid">
+              <section class="dash-card dash-leads">
+                <header><b>New leads</b><span>Live</span></header>
+                <div class="dash-cols"><span>Name</span><span>Request</span><span>Source</span><span>Time</span><span>Status</span></div>
+                <ol data-leads></ol>
+              </section>
+              <div class="dash-stack">
+                <section class="dash-card dash-chart">
+                  <header><b>Leads this week</b></header>
+                  <div class="bars"><div><b data-bar></b><span>Mon</span></div><div><b data-bar></b><span>Tue</span></div><div><b data-bar></b><span>Wed</span></div><div><b data-bar></b><span>Thu</span></div><div><b data-bar></b><span>Fri</span></div><div><b data-bar></b><span>Sat</span></div><div><b data-bar></b><span>Today</span></div></div>
+                </section>
+                <section class="dash-card dash-jobs">
+                  <header><b>Booked</b><span>Next up</span></header>
+                  <ol data-jobs></ol>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="hero-time" data-sc-parallax="-0.9" aria-hidden="true">7:02</div>
+      <div class="dash-scrim" aria-hidden="true"></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <div data-sc-cue="0 0.5 0">
@@ -971,6 +1056,7 @@
 
 <script src="assets/js/scrollcraft.js"></script>
 <script src="assets/js/lenis.min.js"></script>
+<script src="assets/js/hero-dash.js"></script>
 <script>
   // Set this to your booking page (Calendly, Cal.com, etc.). While empty, every
   // "Book" button scrolls to the audit section instead.
@@ -1007,6 +1093,19 @@
     if (id === 'top') { lenis ? lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }
     else goTo(el);
   });
+
+  // Hero dashboard: scale its fixed canvas to the hero's size
+  (function () {
+    const dash = document.getElementById('dash');
+    if (!dash) return;
+    function fit() {
+      const box = dash.parentElement.getBoundingClientRect();
+      const s = Math.max(box.width / 1440 * (innerWidth > 768 ? .7 : 1.05), box.height / 860 * .8);
+      dash.style.setProperty('--s', s.toFixed(3));
+    }
+    fit();
+    addEventListener('resize', fit);
+  })();
 
   ScrollCraft.mount(document.body);
 
