@@ -548,10 +548,25 @@
     .hero h1 { margin-bottom: 18px; }
     .hero .lede { font-size: 17px; margin-bottom: 24px; }
     .trust { display: none; }
-    .dash { left: 5%; top: 79%; transform-origin: 0 0; transform: scale(var(--s)) rotateY(-12deg) rotateX(8deg); }
     .hero-copy { max-width: none; }
-    .dash-scrim { background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg) 76%, rgba(7,29,22,0) 80%); }
-    .dash-note { display: none; }
+    /* Phones: the hero scrolls normally, with a compact dashboard shown in
+       full below the button instead of behind it. */
+    .hero [data-sc-stage] { display: flex; flex-direction: column; padding: 40px 0 72px; }
+    .hero-inner { order: 1; height: auto; }
+    .hero-beat, .dash-scrim { display: none; }
+    .dash-wrap { order: 2; position: relative; inset: auto; overflow: visible; perspective: none; padding: 0 var(--gutter); margin-top: 44px; }
+    .dash {
+      position: relative; left: auto; top: auto; width: 480px; height: auto;
+      transform: none; zoom: var(--s); grid-template-columns: 1fr;
+    }
+    .dash-side, .dash-search, .dash-stack { display: none; }
+    .dash-main { padding: 18px; gap: 14px; }
+    .dash-kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .dash-grid { grid-template-columns: 1fr; }
+    .dash-cols, .dash-leads li { grid-template-columns: 1.25fr 1.2fr 84px; }
+    .dash-cols span:nth-child(3), .dash-leads li > time { display: none; }
+    .dash-leads li:nth-child(n+7) { display: none; }
+    .dash-note { order: 3; position: static; margin: 14px var(--gutter) 0; }
     .calc { grid-template-columns: 1fr; border-radius: 22px; }
     .calc-row { grid-template-columns: 1fr; }
     .svc-grid { gap: 10px; }
@@ -595,6 +610,12 @@
   @media (max-width: 380px) {
     .hdr .btn { font-size: 14px; padding: 10px 14px; }
     .logo img { width: 112px; }
+  }
+  @media (max-width: 340px) {
+    .hdr-row { gap: 8px; }
+    .hdr .btn { font-size: 13px; padding: 9px 12px; }
+    .logo img { width: 96px; }
+    .menu-btn { width: 40px; height: 40px; }
   }
 </style>
 </head>
@@ -1062,14 +1083,25 @@
     if (!dash) return;
     function fit() {
       const box = dash.parentElement.getBoundingClientRect();
+      const pad = parseFloat(getComputedStyle(dash.parentElement).paddingLeft) || 0;
       const s = innerWidth > 1024 ? Math.min((box.width * .46 + 60) / 1180, box.height * .84 / 820)
         : innerWidth > 768 ? box.height * .8 / 820
-        : box.width * 1.25 / 1180;
+        : (box.width - pad * 2) / 480;
       dash.style.setProperty('--s', s.toFixed(3));
     }
     fit();
     addEventListener('resize', fit);
   })();
+
+  // Phones: the hero is an ordinary scrolling section, not a pinned scene
+  if (window.matchMedia('(max-width: 768px)').matches) {
+    const hero = document.getElementById('dawn');
+    hero.setAttribute('data-sc-act', 'flow');
+    hero.querySelectorAll('[data-sc-cue], [data-sc-parallax]').forEach(el => {
+      el.removeAttribute('data-sc-cue');
+      el.removeAttribute('data-sc-parallax');
+    });
+  }
 
   ScrollCraft.mount(document.body);
 
