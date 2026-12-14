@@ -8,7 +8,6 @@
 
   const NAMES = ['Maria G.', 'James T.', 'Priya S.', 'Carlos R.', 'Ashley M.', 'Devon K.', 'Linda P.', 'Marcus B.',
     'Sofia L.', 'Ryan O.', 'Nina V.', 'Tom H.', 'Grace W.', 'Andre D.', 'Kelly F.', 'Omar A.'];
-  const SOURCES = ['Website', 'Google ad', 'Phone call', 'Facebook', 'Referral', 'Instagram'];
   const ASKS = ['Estimate request', 'Consultation', 'Service call', 'Quote request', 'New customer', 'Follow-up visit'];
   const SLOTS = ['8:30 AM', '9:15 AM', '10:00 AM', '11:30 AM', '1:00 PM', '2:45 PM', '3:30 PM', '4:15 PM'];
 
@@ -35,7 +34,7 @@
   function leadRow(i, status, time) {
     const li = document.createElement('li');
     li.innerHTML = '<span class="who"><i>' + pick(NAMES, i)[0] + '</i><b>' + pick(NAMES, i) + '</b></span>' +
-      '<span>' + pick(ASKS, i * 5) + '</span><span>' + pick(SOURCES, i * 7) + '</span>' +
+      '<span>' + pick(ASKS, i * 5) + '</span>' +
       '<time>' + time + '</time>' + pill(status);
     li.dataset.i = i;
     return li;
@@ -65,19 +64,19 @@
   }
 
   // Starting state
-  const seed = ['Booked', 'Replied', 'Booked', 'Booked', 'Replied', 'Booked', 'Booked'];
+  const seed = ['Booked', 'Replied', 'Booked', 'Booked', 'Replied', 'Booked', 'Booked', 'Replied', 'Booked', 'Booked'];
   seed.forEach((s, k) => {
     const li = leadRow(100 + k, s, clock(state.minute - 14 - k * 23));
     li.dataset.status = s;
     leadsEl.appendChild(li);
   });
-  for (let k = 0; k < 5; k++) jobsEl.appendChild(jobRow(200 + k));
+  for (let k = 0; k < 7; k++) jobsEl.appendChild(jobRow(200 + k));
   const heights = [38, 52, 46, 64, 58, 72, 30];
   bars.forEach((b, k) => b.style.setProperty('--h', heights[k] + '%'));
   renderKpis();
   if (reduce) return;
 
-  const MAX_ROWS = 7;
+  const MAX_ROWS = 10;
   function tick() {
     state.n++;
     state.minute += 9 + (state.n % 3) * 4;
@@ -112,7 +111,7 @@
         job.classList.add('enter');
         jobsEl.prepend(job);
         requestAnimationFrame(() => requestAnimationFrame(() => job.classList.remove('enter')));
-        if (jobsEl.children.length > 5) jobsEl.lastElementChild.remove();
+        if (jobsEl.children.length > 7) jobsEl.lastElementChild.remove();
       }
     }
     if (state.n % 3 === 0) { state.quotes++; bump(kpi.quotes); }

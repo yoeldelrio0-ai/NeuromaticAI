@@ -215,12 +215,12 @@
   .dash-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; perspective: 2200px; }
   .dash {
     --s: 1;
-    position: absolute; left: 36%; top: 53%; width: 1440px; height: 860px;
+    position: absolute; left: 54%; top: 52%; width: 1180px; height: 820px;
     transform-origin: 0 50%;
     transform: translateY(-50%) scale(var(--s)) rotateY(-16deg) rotateX(6deg);
-    display: grid; grid-template-columns: 210px 1fr;
+    display: grid; grid-template-columns: 172px 1fr;
     background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 22px; overflow: hidden;
-    font-size: 14px; line-height: 20px; color: var(--color-text); opacity: .62;
+    font-size: 14px; line-height: 20px; color: var(--color-text);
   }
   .dash small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gray-500); }
   .dash-side { border-right: 1px solid var(--color-border); padding: 24px 16px; }
@@ -232,7 +232,7 @@
   .dash-main { padding: 24px 28px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
   .dash-top { display: flex; align-items: center; justify-content: space-between; }
   .dash-top b { font-size: 22px; line-height: 28px; letter-spacing: -0.02em; }
-  .dash-search { width: 320px; padding: 9px 16px; border: 1px solid var(--color-border); border-radius: 999px; color: var(--gray-500); font-size: 13px; }
+  .dash-search { width: 260px; padding: 9px 16px; border: 1px solid var(--color-border); border-radius: 999px; color: var(--gray-500); font-size: 13px; }
   .dash-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
   .dash-kpis > div, .dash-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; }
   .dash-kpis > div { padding: 16px 18px; }
@@ -240,12 +240,12 @@
   .dash-kpis b.bump { animation: dashBump .7s var(--ease); }
   @keyframes dashBump { 30% { transform: scale(1.08); color: #fff; } }
   .dash-kpis span { font-size: 12px; color: var(--gray-500); }
-  .dash-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.65fr 1fr; gap: 14px; }
+  .dash-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.7fr 1fr; gap: 14px; }
   .dash-card { padding: 16px 18px; overflow: hidden; display: flex; flex-direction: column; }
   .dash-card header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
   .dash-card header span { font-size: 12px; color: var(--gray-500); }
   .dash-leads header span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent-soft); margin-right: 6px; vertical-align: 1px; }
-  .dash-cols, .dash-leads li { display: grid; grid-template-columns: 1.3fr 1.2fr 1fr 80px 86px; gap: 12px; align-items: center; }
+  .dash-cols, .dash-leads li { display: grid; grid-template-columns: 1.25fr 1.2fr 72px 80px; gap: 10px; align-items: center; }
   .dash-cols { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gray-500); padding: 0 0 8px; border-bottom: 1px solid var(--color-border); }
   .dash-leads ol { position: relative; }
   .dash-leads li {
@@ -273,14 +273,15 @@
   .dash-jobs li time { font-variant-numeric: tabular-nums; color: var(--gray-500); }
   .dash-jobs li b { color: var(--color-text); font-weight: 600; margin-right: 8px; }
   /* Keeps the headline readable: solid on the left, open on the right */
-  .dash-scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--color-bg) 0%, rgba(7,29,22,.94) 38%, rgba(7,29,22,.45) 64%, rgba(7,29,22,.2) 100%), linear-gradient(0deg, var(--color-bg) 0%, transparent 18%); }
+  .dash-scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--color-bg) 0%, var(--color-bg) 46%, rgba(7,29,22,0) 54%); }
+  .dash-note { position: absolute; right: var(--gutter); bottom: 18px; z-index: 2; font-size: 13px; color: var(--gray-500); }
   .hero-inner {
     position: relative; z-index: 3; height: 100%;
-    display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: 64px; align-items: center;
+    display: grid; grid-template-columns: minmax(0, 660px); align-items: center;
   }
-  .hero-copy { position: relative; }
+  .hero-copy { position: relative; max-width: 600px; }
   .hero-copy .stamp { margin-bottom: 28px; }
-  .hero h1 { margin-bottom: 28px; font-size: clamp(44px, 6vw, 88px); }
+  .hero h1 { margin-bottom: 28px; font-size: clamp(44px, 5.2vw, 78px); }
   .hero h1 span { display: block; }
   .hero .lede { max-width: 30em; margin-bottom: 36px; }
   .trust { margin-top: 20px; max-width: 420px; color: var(--ink-muted); font-size: 15px; line-height: 24px; }
@@ -288,33 +289,6 @@
   .hero-beat { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; }
   .hero-beat p { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.08; font-weight: 700; letter-spacing: -0.035em; max-width: 13em; text-wrap: balance; }
   .hero-beat p + p { margin-top: 20px; font-size: 18px; line-height: 1.6; font-weight: 400; letter-spacing: 0; color: var(--ink-muted); max-width: 28em; }
-  .hero-card { position: relative; }
-
-  /* The example feed: one day of work handled */
-  .feed {
-    position: relative; background: var(--color-surface); border: 1px solid var(--color-border);
-    border-radius: 28px; padding: 26px; height: 520px;
-    display: flex; flex-direction: column; gap: 18px;
-  }
-  .feed-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .feed-name { font-weight: 600; font-size: 16px; line-height: 22px; }
-  .feed-sub { font-size: 13px; line-height: 18px; color: var(--gray-500); }
-  .feed-tag {
-    font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-    color: var(--ink-muted); border: 1px solid var(--color-border); border-radius: 999px; padding: 5px 11px;
-  }
-  .feed ol { display: flex; flex-direction: column; flex: 1; min-height: 0; border-top: 1px solid var(--color-border); }
-  .feed li {
-    display: grid; grid-template-columns: 22px 66px 1fr; gap: 12px; align-items: start;
-    padding: 14px 0; border-bottom: 1px solid var(--color-border);
-    font-size: 14.5px; line-height: 21px; color: var(--ink);
-    opacity: 0; transform: translateY(8px); transition: opacity .45s var(--ease), transform .45s var(--ease);
-  }
-  .feed li:last-child { border-bottom: 0; }
-  .feed li.in { opacity: 1; transform: none; }
-  .feed li svg { width: 18px; height: 18px; margin-top: 2px; fill: none; stroke: var(--color-accent-soft); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .feed li time { font-size: 13px; font-weight: 600; color: var(--gray-500); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .feed-note { margin-top: 14px; padding-left: 4px; font-size: 13px; color: var(--gray-500); }
 
   /* ---------------------------------------------------------- 9:47 AM problem -- */
   .scene { position: relative; padding: clamp(96px, 12vw, 176px) 0; }
@@ -528,7 +502,6 @@
 
   /* ---------------------------------------------------------- reduced motion -- */
   @media (prefers-reduced-motion: reduce) {
-    .feed li { opacity: 1 !important; transform: none !important; transition: none !important; }
     .entry.on { animation: none; }
     .peak-photo { transform: none; }
     .marquee div { transform: none !important; }
@@ -542,7 +515,10 @@
     .mobile-nav { display: block; }
     .hdr .btn { margin-left: auto; }
     .hero-inner { grid-template-columns: 1fr; gap: 0; align-content: center; }
-    .hero-card { position: absolute; right: 0; bottom: -330px; width: min(440px, 64vw); }
+    .hero-copy { max-width: 500px; }
+    .hero h1 { font-size: clamp(40px, 5.4vw, 56px); }
+    .dash { left: 56%; }
+    .dash-scrim { background: linear-gradient(90deg, var(--color-bg) 0%, var(--color-bg) 50%, rgba(7,29,22,0) 57%); }
     .problem-top, .how-grid, .audit, .faq, .fit-grid { grid-template-columns: 1fr; }
     .problem-fig { aspect-ratio: 16 / 10; }
     .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -572,12 +548,10 @@
     .hero h1 { margin-bottom: 18px; }
     .hero .lede { font-size: 17px; margin-bottom: 24px; }
     .trust { display: none; }
-    .hero-card { width: 86vw; right: 50%; translate: 50% 0; bottom: -420px; }
-    .dash { left: 8%; top: 46%; opacity: .5; }
-    .dash-scrim { background: linear-gradient(180deg, rgba(7,29,22,.55) 0%, rgba(7,29,22,.88) 45%, var(--color-bg) 100%); }
-    .feed { height: 460px; padding: 20px; border-radius: 22px; }
-    .feed li { padding: 11px 0; font-size: 14px; }
-    .feed-note { display: none; }
+    .dash { left: 5%; top: 79%; transform-origin: 0 0; transform: scale(var(--s)) rotateY(-12deg) rotateX(8deg); }
+    .hero-copy { max-width: none; }
+    .dash-scrim { background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg) 76%, rgba(7,29,22,0) 80%); }
+    .dash-note { display: none; }
     .calc { grid-template-columns: 1fr; border-radius: 22px; }
     .calc-row { grid-template-columns: 1fr; }
     .svc-grid { gap: 10px; }
@@ -683,7 +657,7 @@
             <div class="dash-grid">
               <section class="dash-card dash-leads">
                 <header><b>New leads</b><span>Live</span></header>
-                <div class="dash-cols"><span>Name</span><span>Request</span><span>Source</span><span>Time</span><span>Status</span></div>
+                <div class="dash-cols"><span>Name</span><span>Request</span><span>Time</span><span>Status</span></div>
                 <ol data-leads></ol>
               </section>
               <div class="dash-stack">
@@ -701,6 +675,7 @@
         </div>
       </div>
       <div class="dash-scrim" aria-hidden="true"></div>
+      <p class="dash-note">Example dashboard, for illustration.</p>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <div data-sc-cue="0 0.5 0">
@@ -716,25 +691,6 @@
             <p>One day of work. Nobody on your team had to touch it.</p>
             <p>Leads answered, quotes sent, calls booked and your dashboard kept current, while your team did the work that pays.</p>
           </div>
-        </div>
-        <div class="hero-card" data-sc-parallax="-2.2">
-          <div class="feed" id="feed">
-            <div class="feed-top">
-              <div>
-                <div class="feed-name">Today, handled</div>
-                <div class="feed-sub">Work your team didn't have to do</div>
-              </div>
-              <span class="feed-tag">Example</span>
-            </div>
-            <ol>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><time>7:02 AM</time><span>New website lead got a text back and booked for Thursday</span></li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><time>9:40 AM</time><span>Quote for the Henderson job sent</span></li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><time>1:15 PM</time><span>Call answered while you were on site, job booked for 3:00</span></li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><time>5:30 PM</time><span>Payment reminders sent, and today's jobs and leads updated on your dashboard</span></li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><time>8:10 PM</time><span>Tomorrow's appointments confirmed by text</span></li>
-            </ol>
-          </div>
-          <p class="feed-note">Example day, for illustration.</p>
         </div>
       </div>
     </div>
@@ -1100,7 +1056,9 @@
     if (!dash) return;
     function fit() {
       const box = dash.parentElement.getBoundingClientRect();
-      const s = Math.max(box.width / 1440 * (innerWidth > 768 ? .7 : 1.05), box.height / 860 * .8);
+      const s = innerWidth > 1024 ? Math.min((box.width * .46 + 60) / 1180, box.height * .84 / 820)
+        : innerWidth > 768 ? box.height * .8 / 820
+        : box.width * 1.25 / 1180;
       dash.style.setProperty('--s', s.toFixed(3));
     }
     fit();
@@ -1291,17 +1249,6 @@
     update();
   })();
 
-  // Hero: the example day's work, one item at a time
-  (function () {
-    const items = document.querySelectorAll('#feed li');
-    if (reduce) { items.forEach(li => li.classList.add('in')); return; }
-    function run() {
-      items.forEach(li => li.classList.remove('in'));
-      items.forEach((li, i) => setTimeout(() => li.classList.add('in'), 700 + i * 900));
-      setTimeout(run, 700 + items.length * 900 + 6000);
-    }
-    run();
-  })();
 </script>
 </body>
 </html>
