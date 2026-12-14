@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Neuromatic: Never miss another call</title>
-<meta name="description" content="We build AI systems that answer your phones, book your jobs, and handle the admin work for service businesses and industrial companies. Book a free automation audit.">
-<meta name="theme-color" content="#0a0a0a">
+<title>Neuromatic: We take the manual work off your business</title>
+<meta name="description" content="We take over the calls, lead follow-up, scheduling, quotes and data entry your team does by hand, with a custom dashboard and CRM to track it. Book a free audit.">
+<meta name="theme-color" content="#071D16">
 <link rel="icon" type="image/svg+xml" href="assets/logo/n-favicon.svg">
 <link rel="apple-touch-icon" href="assets/logo/n-icon.png">
 <link rel="preload" href="assets/fonts/sora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,27 +19,37 @@
   @font-face { font-family: "Sora"; src: url("assets/fonts/sora-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
   @font-face { font-family: "Sora"; src: url("assets/fonts/sora-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
 
-  /* Brand tokens (Neuromatic Brand system, dark theme), mapped onto the
-     scrollcraft roles so the engine's floor picks them up. */
+  /* Midnight Emerald. Two main colors and one bold accent: the bright green
+     (--color-cta) goes on the "Book a free audit" buttons and nowhere else.
+     No glow, neon or shadow effects. */
   :root {
-    --black: #0a0a0a;
-    --lime: #c8f560;
-    --white: #ffffff;
-    --gray-300: #d6d6d6;
-    --gray-500: #8f8f8f;
-    --gray-700: #3a3a3a;
-    --gray-900: #262626;
-    --raised: #121212;
-    --ink: var(--white);
-    --ink-muted: var(--gray-300);
-    --accent: var(--lime);
-    --hairline: var(--gray-900);
+    --color-bg: #071D16;          /* main background: page, nav, footer */
+    --color-surface: #0E3B2E;     /* cards on dark sections */
+    --color-border: #174D38;      /* card borders, dividers */
+    --color-accent-soft: #2E7D5B; /* icons, checkmarks, small lines only */
+    --color-text: #D6F7E8;        /* text on dark, and light section backgrounds */
+    --color-text-muted: rgba(214, 247, 232, 0.72); /* body copy and labels on dark */
+    --color-cta: #C8F560;         /* call to action buttons only; matches the period in the logo */
+    --color-cta-text: #071D16;    /* text on the call to action button */
+
+    /* Older role names, mapped onto the palette */
+    --black: var(--color-bg);
+    --white: var(--color-text);
+    --gray-300: var(--color-text-muted);
+    --gray-500: rgba(214, 247, 232, 0.55);
+    --gray-700: var(--color-border);
+    --gray-900: var(--color-border);
+    --raised: var(--color-surface);
+    --ink: var(--color-text);
+    --ink-muted: var(--color-text-muted);
+    --accent: inherit;
+    --hairline: var(--color-border);
 
     --sc-canvas: var(--black);
     --sc-surface: var(--raised);
     --sc-ink: var(--white);
     --sc-ink-soft: var(--gray-300);
-    --sc-accent: var(--lime);
+    --sc-accent: var(--color-cta);
     --sc-accent-ink: var(--black);
     --sc-font-display: "Sora", system-ui, sans-serif;
     --sc-font-text: "Sora", system-ui, sans-serif;
@@ -85,24 +95,24 @@
   .btn {
     display: inline-flex; align-items: center; gap: 12px;
     font: 700 18px/24px var(--font); letter-spacing: -0.01em; white-space: nowrap;
-    color: var(--black); background: var(--lime);
+    color: var(--color-cta-text); background: var(--color-cta);
     padding: 14px 26px; border-radius: var(--radius-pill);
     text-decoration: none; border: 0; cursor: pointer;
-    transition: transform .18s var(--ease), background-color .18s var(--ease);
+    transition: transform .18s var(--ease), filter .18s var(--ease);
   }
   .btn svg { width: 18px; height: 18px; transition: transform .18s var(--ease); }
   @media (hover: hover) and (pointer: fine) {
-    .btn:hover { transform: translateY(-2px); background-color: #d4f97c; }
+    .btn:hover { filter: brightness(0.92); }
     .btn:hover svg { transform: translateX(3px); }
   }
   .btn:active { transform: translateY(0) scale(.97); }
-  .btn:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; border-radius: var(--radius-pill); }
+  .btn:focus-visible { outline: 3px solid var(--color-text); outline-offset: 3px; border-radius: var(--radius-pill); }
   .btn-lg { font-size: 19px; padding: 18px 32px; }
 
   .link { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; transition: color .16s var(--ease); }
-  .link:hover { color: var(--lime); }
+  .link:hover { color: var(--ink-muted); }
   .link:active { opacity: .7; }
-  .link:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; border-radius: 2px; }
+  .link:focus-visible { outline: 2px solid var(--color-text); outline-offset: 4px; border-radius: 2px; }
 
   /* ------------------------------------------------------------- Header -- */
   .hdr { position: fixed; inset: 0 0 auto 0; z-index: 60; background: var(--black); border-bottom: 1px solid var(--hairline); }
@@ -111,7 +121,7 @@
   .logo img { width: 160px; height: auto; }
   .logo:hover { opacity: .85; }
   .logo:active { opacity: .7; }
-  .logo:focus-visible { outline: 2px solid var(--lime); outline-offset: 6px; }
+  .logo:focus-visible { outline: 2px solid var(--color-text); outline-offset: 6px; }
   .nav-links { display: flex; gap: 32px; margin-left: auto; }
   .nav-links a {
     position: relative; font-size: 16px; line-height: 24px; font-weight: 500;
@@ -125,7 +135,7 @@
   .nav-links a:hover { color: var(--ink); }
   .nav-links a:hover::after { transform: scaleX(1); }
   .nav-links a:active { opacity: .7; }
-  .nav-links a:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; border-radius: 2px; }
+  .nav-links a:focus-visible { outline: 2px solid var(--color-text); outline-offset: 4px; border-radius: 2px; }
   .menu-btn {
     display: none; width: 44px; height: 44px; border-radius: 50%; flex: none;
     background: transparent; border: 1px solid var(--hairline); color: var(--ink); cursor: pointer;
@@ -133,7 +143,7 @@
   }
   .menu-btn:hover { border-color: var(--gray-500); }
   .menu-btn:active { transform: scale(.94); }
-  .menu-btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+  .menu-btn:focus-visible { outline: 2px solid var(--color-text); outline-offset: 3px; }
   .menu-btn svg { width: 20px; height: 20px; }
 
   /* The day clock: the page's navigation and the signature log's home */
@@ -164,10 +174,10 @@
     background: var(--gray-700); transition: background-color .2s var(--ease), transform .2s var(--ease);
   }
   .day-ticks a.past::before { background: var(--gray-300); }
-  .day-ticks a.now::before { background: var(--lime); transform: scale(1.5); }
+  .day-ticks a.now::before { background: var(--color-accent-soft); transform: scale(1.5); }
   .day-ticks a:hover::before { transform: scale(1.8); background: var(--white); }
   .day-ticks a:active::before { transform: scale(1.2); }
-  .day-ticks a:focus-visible { outline: 2px solid var(--lime); outline-offset: 0; }
+  .day-ticks a:focus-visible { outline: 2px solid var(--color-text); outline-offset: 0; }
   .day-ticks a span {
     position: absolute; top: 22px; left: 50%; translate: -50% 0; white-space: nowrap;
     font-size: 11px; font-weight: 600; letter-spacing: .08em; color: var(--ink);
@@ -188,9 +198,9 @@
   }
   .mobile-nav.open { opacity: 1; transform: none; pointer-events: auto; }
   .mobile-nav a { display: block; padding: 16px 0; font-size: 22px; font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--hairline); }
-  .mobile-nav a:hover { color: var(--lime); }
+  .mobile-nav a:hover { color: var(--ink-muted); }
   .mobile-nav a:active { opacity: .7; }
-  .mobile-nav a:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+  .mobile-nav a:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
 
   main { padding-top: var(--hdr); }
 
@@ -201,21 +211,77 @@
 
   /* ---------------------------------------------------------- 6:12 AM hero -- */
   .hero .sc-stage { height: calc(100svh - var(--hdr)); top: var(--hdr); }
-  .hero-sky img { opacity: .55; object-position: 50% 100%; }
-  .hero-sky { transform: scale(calc(1.06 + var(--sc-p, 0) * .06)); }
-  /* far plane: the time itself, set at architectural scale */
-  .hero-time {
-    position: absolute; right: -2vw; bottom: -4vw; z-index: 1; pointer-events: none;
-    font-size: clamp(180px, 34vw, 520px); line-height: .8; font-weight: 800; letter-spacing: -0.07em;
-    color: #151515; font-variant-numeric: tabular-nums; user-select: none;
+  /* Background dashboard: a fixed 1440x860 canvas, scaled to cover and angled away */
+  .dash-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; perspective: 2200px; }
+  .dash {
+    --s: 1;
+    position: absolute; left: 54%; top: 52%; width: 1180px; height: 820px;
+    transform-origin: 0 50%;
+    transform: translateY(-50%) scale(var(--s)) rotateY(-16deg) rotateX(6deg);
+    display: grid; grid-template-columns: 172px 1fr;
+    background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 22px; overflow: hidden;
+    font-size: 14px; line-height: 20px; color: var(--color-text);
   }
+  .dash small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gray-500); }
+  .dash-side { border-right: 1px solid var(--color-border); padding: 24px 16px; }
+  .dash-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; margin: 0 8px 28px; }
+  .dash-brand span { width: 28px; height: 28px; border-radius: 8px; background: var(--color-surface); border: 1px solid var(--color-border); display: grid; place-items: center; font-weight: 800; }
+  .dash-side li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; color: var(--ink-muted); }
+  .dash-side li i { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid currentColor; opacity: .7; }
+  .dash-side li.on { background: var(--color-surface); color: var(--color-text); }
+  .dash-main { padding: 24px 28px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .dash-top { display: flex; align-items: center; justify-content: space-between; }
+  .dash-top b { font-size: 22px; line-height: 28px; letter-spacing: -0.02em; }
+  .dash-search { width: 260px; padding: 9px 16px; border: 1px solid var(--color-border); border-radius: 999px; color: var(--gray-500); font-size: 13px; }
+  .dash-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .dash-kpis > div, .dash-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; }
+  .dash-kpis > div { padding: 16px 18px; }
+  .dash-kpis b { display: block; margin: 6px 0 2px; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; transform-origin: 0 60%; }
+  .dash-kpis b.bump { animation: dashBump .7s var(--ease); }
+  @keyframes dashBump { 30% { transform: scale(1.08); color: #fff; } }
+  .dash-kpis span { font-size: 12px; color: var(--gray-500); }
+  .dash-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.7fr 1fr; gap: 14px; }
+  .dash-card { padding: 16px 18px; overflow: hidden; display: flex; flex-direction: column; }
+  .dash-card header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .dash-card header span { font-size: 12px; color: var(--gray-500); }
+  .dash-leads header span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent-soft); margin-right: 6px; vertical-align: 1px; }
+  .dash-cols, .dash-leads li { display: grid; grid-template-columns: 1.25fr 1.2fr 72px 80px; gap: 10px; align-items: center; }
+  .dash-cols { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gray-500); padding: 0 0 8px; border-bottom: 1px solid var(--color-border); }
+  .dash-leads ol { position: relative; }
+  .dash-leads li {
+    padding: 10px 0; border-bottom: 1px solid var(--color-border); color: var(--ink-muted); white-space: nowrap;
+    transition: opacity .5s var(--ease), transform .5s var(--ease), background-color .6s var(--ease);
+  }
+  .dash-leads li > * { overflow: hidden; text-overflow: ellipsis; }
+  .dash-leads li.enter { opacity: 0; transform: translateY(-14px); }
+  .dash-leads li.leave { opacity: 0; }
+  .dash .who { display: flex; align-items: center; gap: 10px; }
+  .dash .who i { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--color-bg); border: 1px solid var(--color-border); display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 700; color: var(--color-text); }
+  .dash .who b { color: var(--color-text); font-weight: 600; }
+  .dash-leads time { font-variant-numeric: tabular-nums; }
+  .pill { justify-self: start; font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--color-border); color: var(--color-text); transition: background-color .5s, border-color .5s; }
+  .pill.replied { border-color: var(--color-accent-soft); }
+  .pill.booked { background: var(--color-accent-soft); border-color: var(--color-accent-soft); }
+  .dash-stack { display: grid; grid-template-rows: auto 1fr; gap: 14px; min-height: 0; }
+  .bars { height: 120px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; align-items: end; }
+  .bars div { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; }
+  .bars b { width: 100%; height: var(--h, 40%); border-radius: 6px 6px 2px 2px; background: var(--color-border); transition: height .8s var(--ease); }
+  .bars div:last-child b { background: var(--color-accent-soft); }
+  .bars span { font-size: 10px; color: var(--gray-500); }
+  .dash-jobs li { display: grid; grid-template-columns: 74px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--color-border); color: var(--ink-muted); white-space: nowrap; transition: opacity .5s var(--ease), transform .5s var(--ease); }
+  .dash-jobs li.enter { opacity: 0; transform: translateX(14px); }
+  .dash-jobs li time { font-variant-numeric: tabular-nums; color: var(--gray-500); }
+  .dash-jobs li b { color: var(--color-text); font-weight: 600; margin-right: 8px; }
+  /* Keeps the headline readable: solid on the left, open on the right */
+  .dash-scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--color-bg) 0%, var(--color-bg) 46%, rgba(7,29,22,0) 54%); }
+  .dash-note { position: absolute; right: var(--gutter); bottom: 18px; z-index: 2; font-size: 13px; color: var(--gray-500); }
   .hero-inner {
     position: relative; z-index: 3; height: 100%;
-    display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: 64px; align-items: center;
+    display: grid; grid-template-columns: minmax(0, 660px); align-items: center;
   }
-  .hero-copy { position: relative; }
+  .hero-copy { position: relative; max-width: 600px; }
   .hero-copy .stamp { margin-bottom: 28px; }
-  .hero h1 { margin-bottom: 28px; font-size: clamp(44px, 6vw, 88px); }
+  .hero h1 { margin-bottom: 28px; font-size: clamp(44px, 5.2vw, 78px); }
   .hero h1 span { display: block; }
   .hero .lede { max-width: 30em; margin-bottom: 36px; }
   .trust { margin-top: 20px; max-width: 420px; color: var(--ink-muted); font-size: 15px; line-height: 24px; }
@@ -223,52 +289,15 @@
   .hero-beat { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; }
   .hero-beat p { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.08; font-weight: 700; letter-spacing: -0.035em; max-width: 13em; text-wrap: balance; }
   .hero-beat p + p { margin-top: 20px; font-size: 18px; line-height: 1.6; font-weight: 400; letter-spacing: 0; color: var(--ink-muted); max-width: 28em; }
-  .hero-card { position: relative; }
-
-  /* The example call */
-  .call {
-    position: relative; background: var(--raised); border: 1px solid var(--hairline);
-    border-radius: 28px; padding: 26px; height: 520px;
-    display: flex; flex-direction: column; gap: 22px;
-    box-shadow: 0 2px 4px rgba(0,0,0,.4), 0 30px 60px -20px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06);
-  }
-  .call-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .call-who { display: flex; align-items: center; gap: 14px; }
-  .call-ava { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--hairline); display: grid; place-items: center; }
-  .call-ava svg { width: 20px; height: 20px; }
-  .call-name { font-weight: 600; font-size: 16px; line-height: 22px; }
-  .call-sub { font-size: 13px; line-height: 18px; color: var(--gray-500); }
-  .call-live {
-    display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500;
-    color: var(--ink-muted); border: 1px solid var(--hairline); border-radius: 999px; padding: 6px 12px;
-    font-variant-numeric: tabular-nums;
-  }
-  .call-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--white); animation: pulse 1.4s ease-in-out infinite; }
-  @keyframes pulse { 50% { opacity: .25; } }
-  .wave { display: flex; align-items: center; gap: 4px; height: 28px; }
-  .wave b { width: 3px; height: 100%; border-radius: 2px; background: var(--gray-500); transform: scaleY(.2); animation: wave 1.1s ease-in-out infinite; }
-  @keyframes wave { 50% { transform: scaleY(1); } }
-  .lines { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; flex: 1; min-height: 0; overflow: hidden; }
-  .line {
-    flex: none; max-width: 86%; padding: 10px 15px; border-radius: 16px; font-size: 14.5px; line-height: 21px;
-    opacity: 0; transform: translateY(8px); transition: opacity .4s var(--ease), transform .4s var(--ease);
-  }
-  .line.in { opacity: 1; transform: none; }
-  .line.caller { align-self: flex-start; background: #1c1c1c; color: var(--ink); border-bottom-left-radius: 4px; }
-  .line.ai { align-self: flex-end; border: 1px solid var(--hairline); color: var(--ink-muted); border-bottom-right-radius: 4px; }
-  .line small { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gray-500); margin-bottom: 2px; }
-  .ticket { border-top: 1px solid var(--hairline); padding-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin: 0; }
-  .field { min-width: 0; }
-  .field dt { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gray-500); margin-bottom: 4px; }
-  .field dd { margin: 0; position: relative; font-size: 15px; line-height: 22px; font-weight: 600; height: 22px; }
-  .field dd::before { content: ""; position: absolute; left: 0; top: 7px; width: 70%; height: 8px; border-radius: 4px; background: #1f1f1f; transition: opacity .3s; }
-  .field dd span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transform: translateX(-6px); transition: opacity .35s var(--ease), transform .35s var(--ease); }
-  .field.set dd::before { opacity: 0; }
-  .field.set dd span { opacity: 1; transform: none; }
-  .call-note { margin-top: 14px; padding-left: 4px; font-size: 13px; color: var(--gray-500); }
 
   /* ---------------------------------------------------------- 9:47 AM problem -- */
   .scene { position: relative; padding: clamp(96px, 12vw, 176px) 0; }
+
+  /* Light sections: the problem and the free audit */
+  .light {
+    --ink: var(--color-bg); --ink-muted: rgba(7, 29, 22, 0.76); --gray-500: rgba(7, 29, 22, 0.58);
+    background: var(--color-text); color: var(--color-bg);
+  }
   .problem-top { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: end; }
   .problem-top .stamp { margin-bottom: 28px; }
   .problem-copy .title { margin-bottom: 32px; }
@@ -280,45 +309,41 @@
   .problem-fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
 
   .calc {
+    --ink: var(--color-text); --ink-muted: var(--color-text-muted); --gray-500: rgba(214, 247, 232, 0.55);
     margin-top: clamp(64px, 8vw, 112px);
-    display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: end;
-    background: var(--lime); color: var(--black); border-radius: 28px; padding: clamp(28px, 4vw, 56px);
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: end;
+    background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text);
+    border-radius: 28px; padding: clamp(28px, 4vw, 56px);
   }
-  .calc h3 { grid-column: 1 / -1; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .calc label { display: block; font-size: 14px; line-height: 20px; font-weight: 600; margin-bottom: 8px; }
-  .calc .inp { display: flex; align-items: center; background: var(--black); color: var(--white); border-radius: 14px; padding: 0 16px; height: 60px; border: 2px solid transparent; transition: border-color .16s; }
-  .calc .inp:hover { border-color: #333; }
-  .calc .inp:focus-within { outline: 3px solid var(--black); outline-offset: 2px; }
+  .calc h3 { grid-column: 1 / -1; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); }
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+  .calc label { display: block; font-size: 14px; line-height: 20px; font-weight: 600; margin-bottom: 8px; color: var(--ink-muted); }
+  .calc .inp { display: flex; align-items: center; background: var(--color-bg); color: var(--color-text); border-radius: 14px; padding: 0 16px; height: 60px; border: 1px solid var(--color-border); transition: border-color .16s; }
+  .calc .inp:hover { border-color: var(--color-accent-soft); }
+  .calc .inp:focus-within { outline: 2px solid var(--color-text); outline-offset: 2px; }
   .calc .inp span { color: var(--gray-500); font-weight: 600; margin-right: 6px; }
-  .calc input { width: 100%; min-width: 0; background: transparent; border: 0; color: var(--white); font: 600 20px/1 var(--font); outline: none; caret-color: var(--lime); }
+  .calc input { width: 100%; min-width: 0; background: transparent; border: 0; color: var(--color-text); font: 600 20px/1 var(--font); outline: none; caret-color: var(--color-text); }
   .calc input::-webkit-outer-spin-button, .calc input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   .calc input[type=number] { -moz-appearance: textfield; }
-  .calc-out .big { font-size: clamp(48px, 6.4vw, 92px); line-height: 1; font-weight: 800; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
-  .calc-out .per { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
-  .calc-out p { font-size: 16px; line-height: 24px; margin-top: 12px; max-width: 30em; }
+  .calc-out .big { font-size: clamp(48px, 6.4vw, 92px); line-height: 1; font-weight: 800; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; color: var(--color-text); }
+  .calc-out p { font-size: 16px; line-height: 24px; margin-top: 12px; max-width: 30em; color: var(--ink-muted); }
 
-  /* ---------------------------------------------------------- 12:30 PM offer (pan) -- */
-  .offer .sc-stage { display: flex; align-items: center; }
-  .rail { gap: clamp(48px, 6vw, 120px); padding: 0 var(--gutter); align-items: center; }
-  .rail > * { flex: none; }
-  .rail-lead { width: min(520px, 80vw); }
-  .rail-lead .stamp { margin-bottom: 28px; }
-  .rail-lead .title { margin-bottom: 24px; }
-  .svc { width: max-content; max-width: 92vw; }
-  .svc p, .svc h3 { max-width: 30em; }
-  .svc-verb {
-    display: block; font-size: clamp(88px, 13vw, 200px); line-height: .84; font-weight: 800; letter-spacing: -0.06em;
-    color: var(--ink); margin-bottom: 36px;
+  /* ---------------------------------------------------------- 12:30 PM services -- */
+  .svc-head { max-width: 760px; margin-bottom: clamp(48px, 6vw, 80px); }
+  .svc-head .stamp { margin-bottom: 28px; }
+  .svc-head .title { margin-bottom: 24px; }
+  .svc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .svc {
+    background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 20px;
+    padding: 26px 24px 28px; display: flex; flex-direction: column; gap: 12px;
   }
-  .svc h3 { margin-bottom: 14px; }
-  .svc p { max-width: 30em; }
-  .svc .addon { margin-top: 18px; display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gray-500); border: 1px solid var(--hairline); border-radius: 999px; padding: 4px 12px; }
-  .rail-end { width: min(360px, 70vw); border-left: 1px solid var(--hairline); padding-left: 32px; }
-  .rail-end p { font-size: 20px; line-height: 1.5; font-weight: 500; letter-spacing: -0.01em; }
-  @media (prefers-reduced-motion: no-preference) {
-    .svc { opacity: calc(.45 + var(--sc-p, 0) * 2.2); }
-  }
+  .svc-tag { font-size: 12px; line-height: 18px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); }
+  .svc h3 { font-size: 21px; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; }
+  .svc .body { font-size: 15.5px; }
+  .svc-more { background: transparent; border-style: dashed; justify-content: center; }
+  .svc-more p { font-size: 17px; line-height: 1.5; color: var(--ink-muted); }
+  .svc-more p b { display: block; color: var(--ink); font-weight: 700; font-size: 21px; line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .svc-note { margin-top: 28px; font-size: 16px; color: var(--ink-muted); }
 
   /* ---------------------------------------------------------- 1:58 PM silence -- */
   .hush { min-height: 86svh; display: grid; align-items: center; }
@@ -329,7 +354,7 @@
   .peak .sc-stage { height: calc(100svh - var(--hdr)); top: var(--hdr); }
   .peak-photo img { opacity: .7; object-position: 80% 50%; }
   .peak-photo { transform: scale(calc(1.02 + var(--sc-p, 0) * .1)); transform-origin: 80% 55%; }
-  .peak-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,10,.92) 0%, rgba(10,10,10,.72) 46%, rgba(10,10,10,.1) 100%); }
+  .peak-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,29,22,.92) 0%, rgba(7,29,22,.72) 46%, rgba(7,29,22,.1) 100%); }
   .peak-inner { position: relative; z-index: 2; height: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
   .peak-clock { font-size: clamp(72px, 10vw, 152px); line-height: .9; font-weight: 800; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; margin-bottom: 28px; }
   .peak-clock small { font-size: .32em; letter-spacing: -0.02em; font-weight: 700; margin-left: .2em; color: var(--gray-500); }
@@ -347,7 +372,7 @@
   .ledger-head { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gray-500); }
   .entry {
     display: none; grid-template-columns: 74px 1fr auto; gap: 16px; align-items: center;
-    background: rgba(18,18,18,.92); border: 1px solid var(--hairline); border-radius: 16px; padding: 14px 18px;
+    background: rgba(14,59,46,.92); border: 1px solid var(--hairline); border-radius: 16px; padding: 14px 18px;
   }
   .entry.on { display: grid; animation: entryIn .5s var(--ease) both; }
   @keyframes entryIn { from { opacity: 0; transform: translateY(16px) scale(.98); } }
@@ -365,8 +390,8 @@
   .how-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
   .how-head { position: sticky; top: calc(var(--hdr) + 64px); }
   .how-head .stamp { margin-bottom: 28px; }
-  .steps li { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 40px 0; border-top: 1px solid var(--hairline); }
-  .steps li:last-child { border-bottom: 1px solid var(--hairline); }
+  .steps { display: grid; gap: 16px; }
+  .steps li { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 32px 28px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 20px; }
   .steps .when { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gray-500); padding-top: 6px; }
   .steps h3 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 12px; }
 
@@ -386,7 +411,7 @@
   .demo-num .ring svg { width: 42%; height: 42%; }
   .demo-num:hover .ring { transform: rotate(-12deg) scale(1.06); }
   .demo-num:active .ring { transform: scale(.94); }
-  .demo-num:focus-visible { outline: 2px solid var(--lime); outline-offset: 10px; }
+  .demo-num:focus-visible { outline: 2px solid var(--color-text); outline-offset: 10px; }
   .num-wipe { display: block; padding: .08em 0; }
   .founder {
     margin: clamp(80px, 10vw, 140px) 0 0 auto; max-width: 720px;
@@ -405,7 +430,7 @@
   .marquee { margin: clamp(56px, 7vw, 96px) 0; display: grid; gap: 8px; }
   .marquee div {
     white-space: nowrap; font-size: clamp(56px, 9vw, 150px); line-height: 1; font-weight: 800; letter-spacing: -0.05em;
-    color: #1d1d1d; will-change: transform;
+    color: var(--color-surface); will-change: transform;
   }
   .marquee div:nth-child(1) { transform: translate3d(calc(var(--sc-p, .5) * -38vw + 4vw), 0, 0); }
   .marquee div:nth-child(2) { transform: translate3d(calc(var(--sc-p, .5) * 34vw - 40vw), 0, 0); }
@@ -414,7 +439,7 @@
   .fit h3 { margin-bottom: 20px; }
   .fit li { display: flex; gap: 16px; padding: 16px 0; border-top: 1px solid var(--hairline); }
   .fit li svg { flex: none; width: 22px; height: 22px; margin-top: 3px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .fit.yes li svg { stroke: var(--white); }
+  .fit.yes li svg { stroke: var(--color-accent-soft); }
   .fit.no, .fit.no li { color: var(--ink-muted); }
   .fit.no li svg { stroke: var(--gray-500); }
 
@@ -428,9 +453,9 @@
   .audit li::before { content: counter(a); color: var(--gray-500); font-weight: 700; font-size: 14px; padding-top: 2px; }
   .audit .keep { margin: 28px 0 32px; }
 
-  .faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 6vw, 96px); align-items: start; margin-top: clamp(96px, 12vw, 176px); }
-  .faq-list { border-top: 1px solid var(--hairline); }
-  .faq-list details { border-bottom: 1px solid var(--hairline); }
+  .faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .faq-list { display: grid; gap: 12px; }
+  .faq-list details { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; padding: 0 24px; }
   .faq-list summary {
     list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px;
     padding: 24px 0; font-size: 19px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; border-radius: 4px;
@@ -439,18 +464,18 @@
   .faq-list summary::-webkit-details-marker { display: none; }
   .faq-list summary:hover { color: var(--ink-muted); }
   .faq-list summary:active { opacity: .7; }
-  .faq-list summary:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+  .faq-list summary:focus-visible { outline: 2px solid var(--color-text); outline-offset: 4px; }
   .faq-list .pm { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--hairline); display: grid; place-items: center; transition: transform .24s var(--ease); }
   .faq-list .pm svg { width: 16px; height: 16px; }
   .faq-list details[open] .pm { transform: rotate(45deg); }
-  .faq-list .a { padding: 0 64px 26px 0; color: var(--ink-muted); }
+  .faq-list .a { padding: 0 52px 24px 0; color: var(--ink-muted); }
   .faq-list details[open] .a { animation: drop .3s var(--ease); }
   @keyframes drop { from { opacity: 0; transform: translateY(-6px); } }
 
   /* ---------------------------------------------------------- 9:40 PM close -- */
   .close .sc-stage { height: calc(100svh - var(--hdr)); top: var(--hdr); display: flex; flex-direction: column; }
   .close-photo img { opacity: .5; object-position: 70% 60%; }
-  .close-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,10,.95) 0%, rgba(10,10,10,.8) 52%, rgba(10,10,10,.35) 100%); }
+  .close-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,29,22,.95) 0%, rgba(7,29,22,.8) 52%, rgba(7,29,22,.35) 100%); }
   .close-inner { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
   .close .stamp { margin-bottom: 28px; }
   .close h2 { margin-bottom: 24px; }
@@ -458,8 +483,8 @@
   .record { border-top: 1px solid var(--hairline); }
   .record-head { display: flex; justify-content: space-between; padding: 14px 0; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gray-500); }
   .record ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
-  .record li { display: flex; gap: 10px; padding: 7px 0; border-top: 1px solid #171717; font-size: 13px; line-height: 19px; color: var(--ink-muted); min-width: 0; }
-  .record li time { flex: none; width: 62px; color: var(--gray-500); font-variant-numeric: tabular-nums; }
+  .record li { display: flex; gap: 10px; padding: 7px 0; border-top: 1px solid var(--color-border); font-size: 13px; line-height: 19px; color: var(--ink-muted); min-width: 0; }
+  .record li time { flex: none; width: 70px; white-space: nowrap; color: var(--gray-500); font-variant-numeric: tabular-nums; }
   .record li span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .record .next { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0 0; border-top: 1px solid var(--hairline); }
   .record .next time { font-size: 13px; font-weight: 600; color: var(--gray-500); }
@@ -467,25 +492,20 @@
   .foot { position: relative; z-index: 2; border-top: 1px solid var(--hairline); padding: 22px 0 26px; }
   .foot .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
   .foot img { width: 120px; height: auto; }
+  .foot-brand { display: flex; flex-direction: column; gap: 6px; }
+  .foot-brand p { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
   .foot ul { display: flex; flex-wrap: wrap; gap: 8px 28px; color: var(--ink-muted); font-size: 14px; line-height: 20px; }
   .foot a { text-decoration: none; transition: color .16s; }
   .foot a:hover { color: var(--ink); }
   .foot a:active { opacity: .7; }
-  .foot a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 2px; }
+  .foot a:focus-visible { outline: 2px solid var(--color-text); outline-offset: 3px; border-radius: 2px; }
 
   /* ---------------------------------------------------------- reduced motion -- */
   @media (prefers-reduced-motion: reduce) {
-    .line, .field dd span { opacity: 1 !important; transform: none !important; transition: none !important; }
-    .field dd::before { display: none; }
-    .wave b, .call-live i { animation: none; }
     .entry.on { animation: none; }
-    .hero-sky, .peak-photo { transform: none; }
+    .peak-photo { transform: none; }
     .marquee div { transform: none !important; }
     .ticker span { transition: opacity .2s; transform: none !important; }
-    .offer { padding: clamp(96px, 12vw, 176px) 0; }
-    .offer .rail { flex-wrap: wrap; row-gap: 72px; max-width: var(--maxw); margin: 0 auto; }
-    .offer .svc, .offer .rail-lead, .offer .rail-end { width: 100%; max-width: 760px; }
-    .offer .svc-verb { font-size: clamp(64px, 9vw, 128px); }
   }
 
   /* ---------------------------------------------------------- tablet -- */
@@ -495,16 +515,20 @@
     .mobile-nav { display: block; }
     .hdr .btn { margin-left: auto; }
     .hero-inner { grid-template-columns: 1fr; gap: 0; align-content: center; }
-    .hero-card { position: absolute; right: 0; bottom: -330px; width: min(440px, 64vw); }
+    .hero-copy { max-width: 500px; }
+    .hero h1 { font-size: clamp(40px, 5.4vw, 56px); }
+    .dash { left: 56%; }
+    .dash-scrim { background: linear-gradient(90deg, var(--color-bg) 0%, var(--color-bg) 50%, rgba(7,29,22,0) 57%); }
     .problem-top, .how-grid, .audit, .faq, .fit-grid { grid-template-columns: 1fr; }
     .problem-fig { aspect-ratio: 16 / 10; }
+    .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .how-head { position: static; }
     .peak-inner { grid-template-columns: 1fr; align-content: center; gap: 28px; }
-    .peak-shade { background: rgba(10,10,10,.78); }
+    .peak-shade { background: rgba(7,29,22,.78); }
     .ledger { height: min(330px, 40svh); }
     .peak-clock { margin-bottom: 16px; }
     .close-inner { grid-template-columns: 1fr; align-content: center; gap: 32px; }
-    .close-shade { background: rgba(10,10,10,.82); }
+    .close-shade { background: rgba(7,29,22,.82); }
     .record ol li:nth-child(n+7) { display: none; }
   }
 
@@ -524,17 +548,20 @@
     .hero h1 { margin-bottom: 18px; }
     .hero .lede { font-size: 17px; margin-bottom: 24px; }
     .trust { display: none; }
-    .hero-card { width: 86vw; right: 50%; translate: 50% 0; bottom: -420px; }
-    .hero-time { font-size: 58vw; bottom: 30%; right: -4vw; }
-    .call { height: 460px; padding: 20px; border-radius: 22px; }
-    .call-note { display: none; }
+    .dash { left: 5%; top: 79%; transform-origin: 0 0; transform: scale(var(--s)) rotateY(-12deg) rotateX(8deg); }
+    .hero-copy { max-width: none; }
+    .dash-scrim { background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg) 76%, rgba(7,29,22,0) 80%); }
+    .dash-note { display: none; }
     .calc { grid-template-columns: 1fr; border-radius: 22px; }
     .calc-row { grid-template-columns: 1fr; }
-    .svc-verb { font-size: 17vw; margin-bottom: 24px; }
-    .svc { max-width: 84vw; }
+    .svc-grid { gap: 10px; }
+    .svc { padding: 18px 16px 20px; border-radius: 16px; gap: 8px; }
+    .svc h3, .svc-more p b { font-size: 17px; }
+    .svc .body, .svc-more p { font-size: 14px; line-height: 1.5; }
+    .svc-tag { font-size: 11px; }
     .demo-num { font-size: 9.6vw; gap: 14px; }
     .demo-num .ring { width: 48px; height: 48px; }
-    .steps li { grid-template-columns: 1fr; gap: 8px; padding: 28px 0; }
+    .steps li { grid-template-columns: 1fr; gap: 8px; padding: 24px 20px; }
     .peak-clock { font-size: 64px; }
     .peak h2 { font-size: 34px; margin-bottom: 12px; }
     .peak-sub { min-height: 4.6em; }
@@ -546,6 +573,7 @@
     .entry em { grid-row: 1 / span 2; grid-column: 2; }
     .entry span { display: none; }
     .faq-list .a { padding-right: 0; }
+    .faq-list details { padding: 0 18px; }
     .faq-list summary { font-size: 17px; }
     .close .title { font-size: 34px; }
     .close .lede { display: none; }
@@ -573,8 +601,8 @@
         <img src="assets/logo/wordmark-on-dark.svg" alt="neuromatic." width="160" height="31">
       </a>
       <nav class="nav-links" aria-label="Main">
-        <a href="#services">Services</a>
-        <a href="#results">Results</a>
+        <a href="#services">What we handle</a>
+        <a href="#process">How it works</a>
         <a href="#about">About</a>
       </nav>
       <a class="btn" href="#audit" data-book>Book a free audit
@@ -588,7 +616,7 @@
   <div class="daybar">
     <div class="wrap">
       <div class="clock">
-        <span class="clock-time" id="clock-time">6:12 AM</span>
+        <span class="clock-time" id="clock-time">7:02 AM</span>
         <span class="clock-tag">Example day</span>
         <span class="ticker" id="ticker" aria-hidden="true"></span>
       </div>
@@ -600,81 +628,83 @@
   </div>
 </header>
 <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
-  <a href="#services">Services</a>
-  <a href="#results">Results</a>
+  <a href="#services">What we handle</a>
+  <a href="#process">How it works</a>
   <a href="#about">About</a>
   <a href="#faq">FAQ</a>
 </nav>
 
 <main id="top">
 
-  <!-- 6:12 AM. Dawn. Planes: sky (far), the time (far), copy, the live call (near). -->
-  <section class="hero" id="dawn" data-sc-act="pin" data-sc-span="1.9" data-scene="06:12" data-scene-name="Dawn">
+  <!-- 7:02 AM. Morning. Planes: sky (far), the time (far), copy, the day's work (near). -->
+  <section class="hero" id="dawn" data-sc-act="pin" data-sc-span="1.9" data-scene="07:02" data-scene-name="Morning">
     <div data-sc-stage>
-      <div class="photo hero-sky" data-sc-parallax="0.6" aria-hidden="true">
-        <picture>
-          <source media="(max-width: 768px)" srcset="assets/scenes/hero-sky-p.webp">
-          <img src="assets/scenes/hero-sky.webp" alt="">
-        </picture>
+      <!-- Background: a live dashboard, built in code (assets/js/hero-dash.js). Example data only. -->
+      <div class="dash-wrap" data-sc-parallax="0.6" aria-hidden="true">
+        <div class="dash" id="dash">
+          <aside class="dash-side">
+            <div class="dash-brand"><span>n</span>Neuromatic</div>
+            <ul><li class=on><i></i>Overview</li><li><i></i>Leads</li><li><i></i>Jobs</li><li><i></i>Calendar</li><li><i></i>Quotes</li><li><i></i>Invoices</li><li><i></i>Reports</li></ul>
+          </aside>
+          <div class="dash-main">
+            <div class="dash-top"><div><small>Overview</small><b>Today</b></div><span class="dash-search">Search jobs, leads, customers</span></div>
+            <div class="dash-kpis">
+              <div><small>New leads</small><b data-kpi="leads">0</b><span>Replied to in under a minute</span></div>
+              <div><small>Jobs booked</small><b data-kpi="booked">0</b><span>Added to your calendar</span></div>
+              <div><small>Quotes sent</small><b data-kpi="quotes">0</b><span>Same day</span></div>
+              <div><small>Hours saved</small><b data-kpi="hours">0</b><span>This week</span></div>
+            </div>
+            <div class="dash-grid">
+              <section class="dash-card dash-leads">
+                <header><b>New leads</b><span>Live</span></header>
+                <div class="dash-cols"><span>Name</span><span>Request</span><span>Time</span><span>Status</span></div>
+                <ol data-leads></ol>
+              </section>
+              <div class="dash-stack">
+                <section class="dash-card dash-chart">
+                  <header><b>Leads this week</b></header>
+                  <div class="bars"><div><b data-bar></b><span>Mon</span></div><div><b data-bar></b><span>Tue</span></div><div><b data-bar></b><span>Wed</span></div><div><b data-bar></b><span>Thu</span></div><div><b data-bar></b><span>Fri</span></div><div><b data-bar></b><span>Sat</span></div><div><b data-bar></b><span>Today</span></div></div>
+                </section>
+                <section class="dash-card dash-jobs">
+                  <header><b>Booked</b><span>Next up</span></header>
+                  <ol data-jobs></ol>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="hero-time" data-sc-parallax="-0.9" aria-hidden="true">6:12</div>
+      <div class="dash-scrim" aria-hidden="true"></div>
+      <p class="dash-note">Example dashboard, for illustration.</p>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <div data-sc-cue="0 0.5 0">
-            <div class="stamp">6:12 AM</div>
-            <h1 class="display">
-              <span>Never miss</span>
-              <span>another call.</span>
-              <span>Never chase</span>
-              <span>another lead.</span>
-            </h1>
-            <p class="lede">We build AI systems that answer your phones, book your jobs, and handle the admin work, so you can run your business instead of your inbox.</p>
+            <div class="stamp">Done-for-you operations for growing businesses</div>
+            <h1 class="display">We take the manual work off your business.</h1>
+            <p class="lede">Phone calls, lead follow-up, scheduling, quotes and data entry, handled by systems we build and run for you. Your team gets its hours back for the work that grows the company.</p>
             <a class="btn btn-lg" href="#audit" data-book>Book a free audit
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <p class="trust"><strong>20 minutes. No pitch deck.</strong> You leave with a list of what to automate first.</p>
+            <p class="trust"><strong>20 minutes. No pitch deck.</strong> You leave with a list of what to hand off first.</p>
           </div>
           <div class="hero-beat" data-sc-cue="0.52 1 0.3 0.1">
-            <p>That call came in at 6:12 AM. It was booked before your alarm went off.</p>
-            <p>Answered in your business name, put on your calendar, and texted to you with every detail.</p>
+            <p>One day of work. Nobody on your team had to touch it.</p>
+            <p>Leads answered, quotes sent, calls booked and your dashboard kept current, while your team did the work that pays.</p>
           </div>
-        </div>
-        <div class="hero-card" data-sc-parallax="-2.2">
-          <div class="call" id="call" aria-label="Example: the AI receptionist answers an early call and books the job" role="img">
-            <div class="call-top">
-              <div class="call-who">
-                <div class="call-ava"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
-                <div>
-                  <div class="call-name">Incoming call</div>
-                  <div class="call-sub">Answered by your AI receptionist</div>
-                </div>
-              </div>
-              <div class="call-live"><i></i><span id="call-time">0:00</span></div>
-            </div>
-            <div class="wave" aria-hidden="true"></div>
-            <div class="lines" id="lines" aria-hidden="true"></div>
-            <dl class="ticket" aria-hidden="true">
-              <div class="field" data-k="name"><dt>Caller</dt><dd><span>Dana R.</span></dd></div>
-              <div class="field" data-k="job"><dt>Job</dt><dd><span>No heat, warehouse</span></dd></div>
-              <div class="field" data-k="addr"><dt>Address</dt><dd><span>1400 Harbor Rd</span></dd></div>
-              <div class="field" data-k="time"><dt>Booked</dt><dd><span>Today, 8:30 AM</span></dd></div>
-            </dl>
-          </div>
-          <p class="call-note">Example call, for illustration.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 9:47 AM. The problem. Reveal + the visitor's own numbers. -->
-  <section class="scene" id="problem" data-scene="09:47" data-scene-name="On the job">
+  <section class="scene light" id="problem" data-scene="09:47" data-scene-name="On the job">
     <div class="wrap">
       <div class="problem-top">
         <div class="problem-copy sc-stack" data-sc-in data-sc-stagger="70">
           <div class="stamp">9:47 AM</div>
-          <h2 class="title">Every missed call is a job someone else gets.</h2>
-          <p class="lede">You're on a job site, on the shop floor, or with a customer when the phone rings. It goes to voicemail. Most people won't leave one. They call the next company on the list.</p>
-          <p class="lede">Then there's the stuff after hours: quotes to send, follow ups to make, invoices to chase, the same details typed into three different apps.</p>
+          <h2 class="title">Your team is doing work a system should be doing.</h2>
+          <p class="lede">Answering the same questions. Chasing leads who went quiet. Typing the same details into three places.</p>
+          <p class="lede">Sending quotes and payment reminders at night. Every hour spent on that is an hour not spent on customers.</p>
         </div>
         <figure class="problem-fig" data-sc-act="flow">
           <div data-sc-reveal="up" data-sc-reveal-at="0.12 0.5" style="position:absolute;inset:0">
@@ -684,54 +714,82 @@
       </div>
 
       <div class="calc" data-sc-in>
-        <h3>What missed calls cost you</h3>
+        <h3>What the manual work costs you</h3>
         <div class="calc-row">
           <div>
-            <label for="calls">Missed calls a week</label>
+            <label for="hours">Hours a week your team spends on repetitive work</label>
+            <div class="inp"><input id="hours" type="number" inputmode="numeric" min="0" max="500" value="10"></div>
+          </div>
+          <div>
+            <label for="rate">What an hour of their time costs you</label>
+            <div class="inp"><span>$</span><input id="rate" type="number" inputmode="numeric" min="0" step="5" value="25"></div>
+          </div>
+          <div>
+            <label for="calls">Calls you miss a week</label>
             <div class="inp"><input id="calls" type="number" inputmode="numeric" min="0" max="500" value="5"></div>
           </div>
           <div>
-            <label for="job">Your average job value</label>
+            <label for="job">Average job value</label>
             <div class="inp"><span>$</span><input id="job" type="number" inputmode="numeric" min="0" step="50" value="400"></div>
           </div>
         </div>
         <div class="calc-out" aria-live="polite">
-          <div class="big"><span id="total">$8,667</span><span class="per"> / month</span></div>
-          <p>walking out the door. That's before counting the hours you spend on admin at night.</p>
+          <div class="big"><span id="total">$9,749</span></div>
+          <p>a month in lost jobs and paid hours, for as long as it stays manual.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 12:30 PM. The offer. Lateral travel reads as range. -->
-  <section class="offer" id="services" data-sc-act="pan" data-sc-span="4" data-scene="12:30" data-scene-name="What we build">
-    <div data-sc-stage>
-      <div class="rail" data-sc-pan="0.04">
-        <div class="rail-lead">
-          <div class="stamp">12:30 PM</div>
-          <h2 class="title">One system that <span class="accent">answers</span>, automates, and grows.</h2>
-          <p class="body">Built around how your business already runs, and live inside the tools you already use.</p>
-        </div>
+  <!-- 12:30 PM. What we handle. -->
+  <section class="scene" id="services" data-scene="12:30" data-scene-name="What we handle">
+    <div class="wrap">
+      <div class="svc-head sc-stack" data-sc-in data-sc-stagger="70">
+        <div class="stamp">12:30 PM</div>
+        <h2 class="title">What we take off your plate.</h2>
+        <p class="lede">We start with the work that costs you the most and set it up to run on its own, inside the tools you already use.</p>
+      </div>
+      <div class="svc-grid" data-sc-in data-sc-stagger="50">
         <article class="svc">
-          <span class="svc-verb" aria-hidden="true">Answer</span>
-          <h3 class="label">Every call picked up, day or night</h3>
-          <p class="body">An AI receptionist answers in your business name, asks the right questions, books the job into your calendar, and texts you the details. Emergencies get sent straight to you.</p>
+          <span class="svc-tag">Phone calls</span>
+          <h3>Every call answered, day or night</h3>
+          <p class="body">Calls answered in your business name, questions handled, jobs booked into your calendar, and urgent ones sent straight to you.</p>
         </article>
         <article class="svc">
-          <span class="svc-verb" aria-hidden="true">Automate</span>
-          <h3 class="label">The admin work, off your plate</h3>
-          <p class="body">Quotes, follow ups, reminders, and data entry run on their own. New leads get a text back in under a minute.</p>
+          <span class="svc-tag">Lead follow-up</span>
+          <h3>No lead left waiting</h3>
+          <p class="body">New inquiries get a reply in under a minute and follow-up until they book or say no.</p>
         </article>
         <article class="svc">
-          <span class="svc-verb" aria-hidden="true">Grow</span>
-          <h3 class="label">More of the right calls coming in</h3>
-          <p class="body">Websites, SEO, and ads that bring in leads, with a system behind them that makes sure none slip through.</p>
-          <span class="addon">Add on</span>
+          <span class="svc-tag">Scheduling</span>
+          <h3>Booking without the back and forth</h3>
+          <p class="body">Appointments set, confirmed and reminded by text, so fewer people forget to show up.</p>
         </article>
-        <div class="rail-end">
-          <p>No new software to learn. We connect to the calendar, CRM, and phone line you have now.</p>
+        <article class="svc">
+          <span class="svc-tag">Quotes and invoices</span>
+          <h3>Paperwork that goes out on time</h3>
+          <p class="body">Quotes sent the same day and payment reminders sent until the invoice is paid.</p>
+        </article>
+        <article class="svc">
+          <span class="svc-tag">Data entry</span>
+          <h3>Type it once</h3>
+          <p class="body">Customer details land in your CRM, calendar and spreadsheets without anyone copying them over.</p>
+        </article>
+        <article class="svc">
+          <span class="svc-tag">Dashboards and CRMs</span>
+          <h3>Every job and lead in one place</h3>
+          <p class="body">A custom dashboard and CRM built around how your business runs, so you stop digging through spreadsheets and texts to see where things stand.</p>
+        </article>
+        <article class="svc">
+          <span class="svc-tag">Lead generation</span>
+          <h3>More of the right inquiries</h3>
+          <p class="body">Websites, SEO and ads that bring in leads, with the follow-up already set up behind them.</p>
+        </article>
+        <div class="svc svc-more">
+          <p><b>Something else eating your week?</b>If your team does it by hand the same way every time, we can likely take it on. Bring it to the audit.</p>
         </div>
       </div>
+      <p class="svc-note" data-sc-in>No new software to learn. We work inside the calendar, CRM and phone line you have now.</p>
     </div>
   </section>
 
@@ -752,10 +810,10 @@
       <div class="wrap peak-inner">
         <div data-sc-cue="0 1 0 0">
           <div class="peak-clock" aria-hidden="true"><span id="peak-time">2:30</span><small id="peak-ampm">PM</small></div>
-          <h2 class="title">The business <span class="accent">runs itself.</span></h2>
+          <h2 class="title">The work gets done <span class="accent">while you do yours.</span></h2>
           <div class="peak-sub">
-            <p class="lede" data-sc-cue="0 0.7 0 0.2">You're on the floor with both hands busy. Everything that comes in still gets handled.</p>
-            <p class="lede last" data-sc-cue="0.76 1 0.4 0">You didn't pick up the phone once.</p>
+            <p class="lede" data-sc-cue="0 0.7 0 0.2">You're on a job, in a meeting or with a customer. Calls get answered, leads get a reply, quotes go out.</p>
+            <p class="lede last" data-sc-cue="0.76 1 0.4 0">Nobody had to stop what they were doing.</p>
           </div>
         </div>
         <div class="ledger" id="ledger" role="log" aria-label="Example afternoon log">
@@ -766,7 +824,7 @@
   </section>
 
   <!-- 4:00 PM. How it works. -->
-  <section class="scene" id="how" data-scene="16:00" data-scene-name="How it works">
+  <section class="scene" id="process" data-scene="16:00" data-scene-name="How it works">
     <div class="wrap how-grid">
       <div class="how-head sc-stack" data-sc-in data-sc-stagger="70">
         <div class="stamp">4:00 PM</div>
@@ -775,27 +833,27 @@
       <ol class="steps" data-sc-in data-sc-stagger="80">
         <li>
           <div class="when">Day 1</div>
-          <div><h3>Free audit</h3><p class="body">We spend 20 minutes on how calls, leads, and paperwork move through your business, and point out where jobs and hours are leaking.</p></div>
+          <div><h3>Free audit</h3><p class="body">We spend 20 minutes on how work moves through your business and find the tasks costing you the most jobs and hours.</p></div>
         </li>
         <li>
           <div class="when">Week 1</div>
-          <div><h3>We build it</h3><p class="body">We set up your AI receptionist and automations inside the tools you already use. You test it before it goes live.</p></div>
+          <div><h3>We build it</h3><p class="body">We set up the systems that take that work over, inside the tools you already use. You test everything before it goes live.</p></div>
         </li>
         <li>
           <div class="when">Week 2</div>
-          <div><h3>It runs</h3><p class="body">Calls get answered, jobs get booked, follow ups go out. We monitor it and tune it every month.</p></div>
+          <div><h3>It runs</h3><p class="body">The work runs without your team touching it. We check it every month, fix what needs fixing, and take on the next task when you're ready.</p></div>
         </li>
       </ol>
     </div>
   </section>
 
   <!-- 5:15 PM. Proof you can check yourself. -->
-  <section class="scene" id="results" data-scene="17:15" data-scene-name="Call it">
+  <section class="scene" id="test-call" data-scene="17:15" data-scene-name="Call it">
     <div class="wrap">
       <div class="proof-top sc-stack" data-sc-in data-sc-stagger="70">
         <div class="stamp">5:15 PM</div>
         <h2 class="title">Don't take our word for it. <span class="accent">Call it.</span></h2>
-        <p class="lede">Call right now and say <strong style="color:var(--ink);font-weight:600">"I want to test you."</strong> Then try to stump our AI receptionist. Ask it anything a customer would.</p>
+        <p class="lede">Call (279) 264-2576 and say <strong style="color:var(--ink);font-weight:600">"I want to test you."</strong> Ask it anything your customers ask. This is one of the jobs we take off a business's plate.</p>
       </div>
       <div data-sc-act="flow">
         <a class="demo-num" href="tel:+12792642576" data-sc-reveal="up" data-sc-reveal-at="0.1 0.4">
@@ -806,10 +864,10 @@
       <!-- When you have a recording of a real call, add it here:
       <audio controls preload="none" src="assets/demo-call.mp3"></audio> -->
       <figure class="founder" id="about" data-sc-in>
-        <blockquote>"I started this because I watched good businesses lose jobs just because nobody could get to the phone. We build every system ourselves and stay on it after launch."</blockquote>
+        <blockquote>"I started Neuromatic after watching good businesses lose jobs and late nights to work nobody should have to do by hand. We build every system ourselves and stay on it after launch."</blockquote>
         <figcaption class="founder-sig">
           <span class="mono" aria-hidden="true">Y</span>
-          <span><b>Yoel</b><span>Founder, Neuromatic</span></span>
+          <span><b>Yoel Del Rio</b><span>Founder, Neuromatic</span></span>
         </figcaption>
       </figure>
       <!-- Case studies, add as you get them:
@@ -821,46 +879,46 @@
   <section class="scene fit-scene" id="fit" data-sc-act="flow" data-scene="18:30" data-scene-name="Who it's for">
     <div class="wrap fit-head sc-stack" data-sc-in data-sc-stagger="70">
       <div class="stamp">6:30 PM</div>
-      <h2 class="title">Built for <span class="accent">busy</span> businesses, from service crews to industrial operations.</h2>
+      <h2 class="title">Built for any business where the same work gets done <span class="accent">by hand</span> every day.</h2>
     </div>
     <div class="marquee" aria-hidden="true">
-      <div>HVAC · <i>Plumbing</i> · Roofing · Restoration · <i>Cleaning</i> · Med spa · Electrical</div>
-      <div>Manufacturing · <i>Distribution</i> · Fabrication · Logistics · <i>Field service</i> · Supply</div>
+      <div>HVAC · <i>Plumbing</i> · Roofing · Restoration · <i>Cleaning</i> · Med spa · Electrical · <i>Gyms and martial arts</i></div>
+      <div>Manufacturing · <i>Distribution</i> · Fabrication · Logistics · <i>Field service</i> · Supply · Professional services</div>
     </div>
     <div class="wrap fit-grid">
       <div class="fit yes" data-sc-in>
         <h3 class="label">This is for you if</h3>
         <ul>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>You run a service or industrial business: HVAC, plumbing, roofing, restoration, cleaning, med spa, manufacturing, distribution, or similar</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Your phone rings more than you can answer</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>One new job or account is worth a few hundred dollars or more</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>You or your office manager spend nights on admin</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Your team does the same tasks by hand every day</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Calls or leads slip because nobody got to them in time</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>You or your staff do paperwork after hours</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>A job or customer is worth a few hundred dollars or more</li>
         </ul>
       </div>
       <div class="fit no" data-sc-in>
         <h3 class="label">This isn't for you if</h3>
         <ul>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>You get only a handful of calls a week</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>You want a one-time website and nothing else</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>You get a few inquiries a week and have time to spare</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>You only want a one-time website with nothing behind it</li>
         </ul>
       </div>
     </div>
   </section>
 
   <!-- 7:45 PM. The audit, then the questions. Compact on purpose. -->
-  <section class="scene" id="audit" data-scene="19:45" data-scene-name="The free audit">
+  <section class="scene light" id="audit" data-scene="19:45" data-scene-name="The free audit">
     <div class="wrap">
       <div class="audit">
         <div class="sc-stack" data-sc-in data-sc-stagger="70">
           <div class="stamp">7:45 PM</div>
-          <h2 class="title">Get a free automation audit. <span class="accent">Keep the plan</span> either way.</h2>
+          <h2 class="title">Get a free audit. <span class="accent">Keep the plan</span> either way.</h2>
           <p class="lede">In 20 minutes we'll show you:</p>
         </div>
         <div data-sc-in>
           <ol>
-            <li>Where calls and leads are slipping through right now</li>
+            <li>Where calls, leads and paperwork are slipping through right now</li>
             <li>Which tasks eat the most of your week</li>
-            <li>What to automate first, and what it would cost you to keep doing it by hand</li>
+            <li>What to hand off first, and what it costs you to keep doing it by hand</li>
           </ol>
           <p class="keep lede">You keep the plan whether you work with us or not.</p>
           <a class="btn btn-lg" href="#audit" data-book>Book a free audit
@@ -868,13 +926,22 @@
           </a>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="faq" id="faq">
+  <!-- Questions. -->
+  <section class="scene" id="faq">
+    <div class="wrap">
+      <div class="faq">
         <h2 class="title" data-sc-in>What owners ask <span class="accent">before</span> booking.</h2>
         <div class="faq-list" data-sc-in>
           <details>
-            <summary>Will my customers know it's AI?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-            <p class="a">Some will, and most don't mind. What they care about is getting an answer and a booked time instead of voicemail. You choose how it introduces itself.</p>
+            <summary>What work can you take off our plate?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <p class="a">Anything your team does the same way over and over: answering calls, replying to and following up with leads, booking and reminders, quotes, payment reminders, moving information between your tools, and custom dashboards and CRMs so you can see where every job and lead stands. The audit shows which of these costs you the most.</p>
+          </details>
+          <details>
+            <summary>Will my customers know they're talking to an automated system?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <p class="a">It speaks in your business name, and if anyone asks, it tells them honestly.</p>
           </details>
           <details>
             <summary>What if it gets something wrong?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
@@ -911,7 +978,7 @@
       <div class="wrap close-inner">
         <div data-sc-cue="0 1 0 0">
           <div class="stamp">9:40 PM</div>
-          <h2 class="title">Your phone is ringing right now. <span class="accent">Who's answering it?</span></h2>
+          <h2 class="title">What is your team still doing <span class="accent">by hand?</span></h2>
           <p class="lede">Book a free 20 minute audit and see exactly where your business is losing jobs and hours.</p>
         </div>
         <div class="record" data-sc-cue="0 1 0 0">
@@ -927,11 +994,14 @@
       </div>
       <footer class="foot">
         <div class="wrap">
-          <a class="logo" href="#top" aria-label="Neuromatic, back to top"><img src="assets/logo/wordmark-on-dark.svg" alt="neuromatic." width="120" height="23"></a>
+          <div class="foot-brand">
+            <a class="logo" href="#top" aria-label="Neuromatic, back to top"><img src="assets/logo/wordmark-on-dark.svg" alt="neuromatic." width="120" height="23"></a>
+            <p>We take the manual work off your business.</p>
+          </div>
           <ul>
             <li><a href="tel:+12792642576">(279) 264-2576</a></li>
             <li><a href="mailto:connect@neuromatic.agency">connect@neuromatic.agency</a></li>
-            <li><a href="https://instagram.com/neuromatic.ai" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://instagram.com/neuromatic.agency" target="_blank" rel="noopener">Instagram</a></li>
             <li><a href="https://facebook.com/neuromatic.agency" target="_blank" rel="noopener">Facebook</a></li>
           </ul>
         </div>
@@ -942,6 +1012,7 @@
 
 <script src="assets/js/scrollcraft.js"></script>
 <script src="assets/js/lenis.min.js"></script>
+<script src="assets/js/hero-dash.js"></script>
 <script>
   // Set this to your booking page (Calendly, Cal.com, etc.). While empty, every
   // "Book" button scrolls to the audit section instead.
@@ -979,9 +1050,20 @@
     else goTo(el);
   });
 
-  // Without motion the offer rail would be screens of scroll showing one item,
-  // so it becomes an ordinary stacked section instead.
-  if (reduce) document.getElementById('services').setAttribute('data-sc-act', 'flow');
+  // Hero dashboard: scale its fixed canvas to the hero's size
+  (function () {
+    const dash = document.getElementById('dash');
+    if (!dash) return;
+    function fit() {
+      const box = dash.parentElement.getBoundingClientRect();
+      const s = innerWidth > 1024 ? Math.min((box.width * .46 + 60) / 1180, box.height * .84 / 820)
+        : innerWidth > 768 ? box.height * .8 / 820
+        : box.width * 1.25 / 1180;
+      dash.style.setProperty('--s', s.toFixed(3));
+    }
+    fit();
+    addEventListener('resize', fit);
+  })();
 
   ScrollCraft.mount(document.body);
 
@@ -997,18 +1079,16 @@
   mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-  // Missed call calculator: calls a week x job value x 52 weeks / 12 months
-  const callsIn = document.getElementById('calls');
-  const jobIn = document.getElementById('job');
+  // Cost calculator: (hours a week x hourly cost x 4.33 weeks)
+  // + missed calls a week x job value x 52 weeks / 12 months
+  const calcIns = ['hours', 'rate', 'calls', 'job'].map(id => document.getElementById(id));
   const totalEl = document.getElementById('total');
   const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
   function updateTotal() {
-    const calls = Math.max(0, parseFloat(callsIn.value) || 0);
-    const job = Math.max(0, parseFloat(jobIn.value) || 0);
-    totalEl.textContent = money.format(calls * job * 52 / 12);
+    const [hours, rate, calls, job] = calcIns.map(el => Math.max(0, parseFloat(el.value) || 0));
+    totalEl.textContent = money.format(hours * rate * 4.33 + calls * job * 52 / 12);
   }
-  callsIn.addEventListener('input', updateTotal);
-  jobIn.addEventListener('input', updateTotal);
+  calcIns.forEach(el => el.addEventListener('input', updateTotal));
   updateTotal();
 
   // FAQ: one open at a time
@@ -1024,24 +1104,25 @@
   // ---------------------------------------------------------------------------
   (function () {
     const LOG = [
-      ['06:12', 'Call answered', 'No heat at a warehouse. Booked for 8:30.'],
-      ['06:40', 'Lead texted back', 'Web form about a roof leak.'],
-      ['09:47', 'Call answered', 'You were on a job. Caller booked for Thursday.'],
-      ['10:20', 'Quote sent', 'Rooftop unit replacement, from your template.'],
-      ['12:30', 'Follow up sent', 'Estimate from last Tuesday.'],
-      ['14:31', 'Emergency routed', 'Burst line at a plant. Sent to your on-call tech.', 1],
+      ['07:02', 'Lead texted back', 'New website inquiry. Booked for Thursday.'],
+      ['07:31', 'Customer added to CRM', 'From the web form. Nobody typed it in.'],
+      ['09:40', 'Quote sent', 'Henderson job, from your template.'],
+      ['10:20', 'Follow up sent', 'Estimate from last Tuesday.'],
+      ['12:30', 'Reminders sent', "Tomorrow's appointments, by text."],
+      ['13:15', 'Call answered', 'You were on site. Job booked for 3:00.'],
+      ['14:31', 'Urgent call routed', 'Sent straight to your phone.', 1],
       ['14:38', 'Job booked', 'Maintenance visit, Friday 7:00 AM.', 1],
-      ['14:46', 'Invoice reminder sent', 'Net 30, now five days late.', 1],
+      ['14:46', 'Payment reminder sent', 'Invoice now five days late.', 1],
       ['14:55', 'Lead texted back', 'Came in from your Google ad.', 1],
-      ['15:07', 'Call answered', 'Parts question, answered from your price list.', 1],
+      ['15:07', 'Spreadsheet updated', "Today's jobs, copied from your calendar.", 1],
       ['15:16', 'Reschedule handled', "Tomorrow's 8:00 moved to 10:00.", 1],
       ['15:29', 'Review request sent', 'Job closed this morning.', 1],
-      ['15:41', 'Quote sent', 'Two compressors, from your template.', 1],
-      ['15:52', 'Call answered', 'New account. Site visit booked.', 1],
+      ['15:41', 'Quote sent', 'Two units, from your template.', 1],
+      ['15:52', 'Call answered', 'New customer. Consultation booked.', 1],
       ['16:04', 'Reminder sent', "Tomorrow's crew got the address and gate code."],
-      ['17:20', 'Call answered', 'Order status for a distributor.'],
-      ['18:41', 'Lead booked', 'Site visit, Monday 9:00 AM.'],
-      ['19:52', 'Follow up sent', 'Quote from last week.'],
+      ['17:30', 'Dashboard updated', "Today's jobs, leads and payments in one place."],
+      ['18:41', 'Lead booked', 'Consultation, Monday 9:00 AM.'],
+      ['20:10', 'Appointments confirmed', "Tomorrow's schedule, by text."],
       ['21:40', 'Call answered', 'After hours. Booked the first slot tomorrow.']
     ].map(([t, title, detail, peak]) => ({ m: toMin(t), title, detail, peak: !!peak }));
 
@@ -1168,75 +1249,6 @@
     update();
   })();
 
-  // Hero: example call, transcript lines appear and the caller's details fill in
-  (function () {
-    const wave = document.querySelector('.wave');
-    for (let i = 0; i < 28; i++) {
-      const b = document.createElement('b');
-      b.style.animationDelay = (-(i * 137) % 1100) + 'ms';
-      wave.appendChild(b);
-    }
-    const linesEl = document.getElementById('lines');
-    const fields = document.querySelectorAll('#call .field');
-    const timeEl = document.getElementById('call-time');
-    const script = [
-      { who: 'caller', t: "Hi, the heat's out at our warehouse and the crew starts at seven." },
-      { who: 'ai', t: "I can help with that. Can I get your name and the address?" },
-      { who: 'caller', t: "Dana, at 1400 Harbor Road.", fill: ['name', 'job', 'addr'] },
-      { who: 'ai', t: "Thanks, Dana. I have a tech free at 8:30 this morning." },
-      { who: 'caller', t: "Perfect, book it." },
-      { who: 'ai', t: "You're booked for 8:30. I just texted you the details.", fill: ['time'] }
-    ];
-
-    function render(upTo) {
-      linesEl.innerHTML = '';
-      script.slice(0, upTo).forEach(s => {
-        const el = document.createElement('div');
-        el.className = 'line ' + s.who + ' in';
-        el.innerHTML = '<small>' + (s.who === 'ai' ? 'Neuromatic AI' : 'Caller') + '</small>';
-        el.appendChild(document.createTextNode(s.t));
-        linesEl.appendChild(el);
-      });
-    }
-
-    if (reduce) {
-      render(script.length);
-      fields.forEach(f => f.classList.add('set'));
-      timeEl.textContent = '0:48';
-      return;
-    }
-
-    let secs = 0;
-    setInterval(() => {
-      secs++;
-      timeEl.textContent = Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0');
-    }, 1000);
-
-    let i = 0;
-    function next() {
-      if (i === 0) {
-        linesEl.innerHTML = '';
-        fields.forEach(f => f.classList.remove('set'));
-        secs = 0;
-      }
-      const s = script[i];
-      const el = document.createElement('div');
-      el.className = 'line ' + s.who;
-      el.innerHTML = '<small>' + (s.who === 'ai' ? 'Neuromatic AI' : 'Caller') + '</small>';
-      el.appendChild(document.createTextNode(s.t));
-      linesEl.appendChild(el);
-      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
-      if (s.fill) {
-        s.fill.forEach((k, j) => setTimeout(() => {
-          document.querySelector('#call .field[data-k="' + k + '"]').classList.add('set');
-        }, 500 + j * 350));
-      }
-      i++;
-      if (i < script.length) setTimeout(next, 1900);
-      else { i = 0; setTimeout(next, 5000); }
-    }
-    setTimeout(next, 900);
-  })();
 </script>
 </body>
 </html>
