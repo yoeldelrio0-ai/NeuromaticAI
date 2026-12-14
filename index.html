@@ -586,6 +586,12 @@
     .foot ul { gap: 6px 18px; font-size: 13px; }
     .foot .logo { display: none; }
   }
+  /* Short laptop screens: the five line headline needs a little less height */
+  @media (min-width: 1025px) and (max-height: 880px) {
+    .hero h1 { font-size: clamp(44px, 8vh, 64px); margin-bottom: 22px; }
+    .hero-copy .stamp { margin-bottom: 20px; }
+    .hero .lede { margin-bottom: 28px; }
+  }
   @media (max-width: 380px) {
     .hdr .btn { font-size: 14px; padding: 10px 14px; }
     .logo img { width: 112px; }
