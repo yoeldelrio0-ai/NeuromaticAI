@@ -182,10 +182,10 @@
     position: absolute; top: 22px; left: 50%; translate: -50% 0; white-space: nowrap;
     font-size: 11px; font-weight: 600; letter-spacing: .08em; color: var(--ink);
     background: var(--black); border: 1px solid var(--hairline); border-radius: 6px; padding: 3px 8px;
-    opacity: 0; transform: translateY(-4px); pointer-events: none;
-    transition: opacity .16s var(--ease), transform .16s var(--ease);
+    opacity: 0; visibility: hidden; transform: translateY(-4px); pointer-events: none;
+    transition: opacity .16s var(--ease), transform .16s var(--ease), visibility 0s linear .16s;
   }
-  .day-ticks a:hover span, .day-ticks a:focus-visible span { opacity: 1; transform: none; }
+  .day-ticks a:hover span, .day-ticks a:focus-visible span { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
   .day-ticks a:first-child span { left: 0; translate: 0 0; }
   .day-ticks a:last-child span { left: auto; right: 0; translate: 0 0; }
 
