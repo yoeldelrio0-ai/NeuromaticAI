@@ -211,21 +211,21 @@
 
   /* ---------------------------------------------------------- 6:12 AM hero -- */
   .hero .sc-stage { height: calc(100svh - var(--hdr)); top: var(--hdr); }
-  /* Background dashboard: a fixed 1440x860 canvas, scaled to cover and angled away */
-  .dash-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; perspective: 2200px; }
+  /* Background dashboard: a fixed 1180x820 canvas, laid flat and sized with
+     zoom (not a transform) so text and 1px lines render sharp at any size. */
+  .dash-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; display: flex; align-items: center; padding-left: 54%; }
   .dash {
     --s: 1;
-    position: absolute; left: 54%; top: 52%; width: 1180px; height: 820px;
-    transform-origin: 0 50%;
-    transform: translateY(-50%) scale(var(--s)) rotateY(-16deg) rotateX(6deg);
+    position: relative; flex: none; width: 1180px; height: 820px; zoom: var(--s);
     display: grid; grid-template-columns: 172px 1fr;
     background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 22px; overflow: hidden;
+    box-shadow: 0 40px 120px -20px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.03) inset;
     font-size: 14px; line-height: 20px; color: var(--color-text);
   }
   .dash small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gray-500); }
   .dash-side { border-right: 1px solid var(--color-border); padding: 24px 16px; }
-  .dash-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; margin: 0 8px 28px; }
-  .dash-brand span { width: 28px; height: 28px; border-radius: 8px; background: var(--color-surface); border: 1px solid var(--color-border); display: grid; place-items: center; font-weight: 800; }
+  .dash-brand { display: block; margin: 4px 12px 30px; }
+  .dash-brand img { display: block; width: 116px; height: auto; }
   .dash-side li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; color: var(--ink-muted); }
   .dash-side li i { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid currentColor; opacity: .7; }
   .dash-side li.on { background: var(--color-surface); color: var(--color-text); }
@@ -517,7 +517,7 @@
     .hero-inner { grid-template-columns: 1fr; gap: 0; align-content: center; }
     .hero-copy { max-width: 500px; }
     .hero h1 { font-size: clamp(40px, 5.4vw, 56px); }
-    .dash { left: 56%; }
+    .dash-wrap { padding-left: 61%; }
     .dash-scrim { background: linear-gradient(90deg, var(--color-bg) 0%, var(--color-bg) 50%, rgba(7,29,22,0) 57%); }
     .problem-top, .how-grid, .audit, .faq, .fit-grid { grid-template-columns: 1fr; }
     .problem-fig { aspect-ratio: 16 / 10; }
@@ -554,11 +554,8 @@
     .hero [data-sc-stage] { display: flex; flex-direction: column; padding: 40px 0 72px; }
     .hero-inner { order: 1; height: auto; }
     .hero-beat, .dash-scrim { display: none; }
-    .dash-wrap { order: 2; position: relative; inset: auto; overflow: visible; perspective: none; padding: 0 var(--gutter); margin-top: 44px; }
-    .dash {
-      position: relative; left: auto; top: auto; width: 480px; height: auto;
-      transform: none; zoom: var(--s); grid-template-columns: 1fr;
-    }
+    .dash-wrap { order: 2; position: relative; inset: auto; overflow: visible; display: block; padding: 0 var(--gutter); margin-top: 44px; }
+    .dash { width: 480px; height: auto; grid-template-columns: 1fr; box-shadow: none; }
     .dash-side, .dash-search, .dash-stack { display: none; }
     .dash-main { padding: 18px; gap: 14px; }
     .dash-kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -670,7 +667,7 @@
       <div class="dash-wrap" data-sc-parallax="0.6" aria-hidden="true">
         <div class="dash" id="dash">
           <aside class="dash-side">
-            <div class="dash-brand"><span>n</span>Neuromatic</div>
+            <div class="dash-brand"><img src="assets/logo/wordmark-on-dark.svg" alt="" width="116" height="23"></div>
             <ul><li class=on><i></i>Overview</li><li><i></i>Leads</li><li><i></i>Jobs</li><li><i></i>Calendar</li><li><i></i>Quotes</li><li><i></i>Invoices</li><li><i></i>Reports</li></ul>
           </aside>
           <div class="dash-main">
@@ -1084,7 +1081,7 @@
     function fit() {
       const box = dash.parentElement.getBoundingClientRect();
       const pad = parseFloat(getComputedStyle(dash.parentElement).paddingLeft) || 0;
-      const s = innerWidth > 1024 ? Math.min((box.width * .46 + 60) / 1180, box.height * .84 / 820)
+      const s = innerWidth > 1024 ? Math.min(box.width * .6 / 1180, box.height * .8 / 820)
         : innerWidth > 768 ? box.height * .8 / 820
         : (box.width - pad * 2) / 480;
       dash.style.setProperty('--s', s.toFixed(3));
